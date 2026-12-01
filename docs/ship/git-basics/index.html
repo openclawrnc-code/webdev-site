@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git: দৈনিক পাঁচ কমান্ড — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="status, add, commit, push, log — এতেই ছোট প্রজেক্ট চলে।">
+  <meta property="og:title" content="Git: দৈনিক পাঁচ কমান্ড">
+  <meta property="og:description" content="status, add, commit, push, log — এতেই ছোট প্রজেক্ট চলে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/ship/git-basics/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/ship/">প্রকাশ ও হোস্টিং</a></nav>
+<article><h1>Git: দৈনিক পাঁচ কমান্ড</h1>
+<p class="lead">status, add, commit, push, log — এতেই ছোট প্রজেক্ট চলে।</p>
+<div class="prose">
+<h2>প্রতিদিনের ধারা</h2><p>কাজ করার আগে status, শেষে add -A, তারপর একটা অর্থপূর্ণ commit message, শেষে push। ছোট ছোট কমিট মানে ভুল ফেরানো সহজ।</p>
+<h2>বার্তা</h2><p>বর্তমান কালে, কী বদলেছে তা লিখুন: &quot;add token page&quot; নয় &quot;adds token page&quot;। এক লাইনে ৭২ অক্ষরের মধ্যে।</p>
+<h2>ফেরানো</h2><p>ভুল হলে git restore &lt;file&gt;; কমিট ফেলতে git revert &lt;sha&gt; — history নষ্ট না করে।</p>
+<pre><code>git status
+git add -A
+git commit -m &quot;adds forms guide&quot;
+git push origin main
+git log --oneline -5</code></pre>
+<p><span class="tag">git</span><span class="tag">version-control</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/screen-reader-test/">← স্ক্রিন-রিডার দিয়ে নিজে পরীক্ষা</a><a class="next" href="/webdev-site/ship/github-pages/">GitHub Pages: শূন্য খরচে হোস্টিং →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

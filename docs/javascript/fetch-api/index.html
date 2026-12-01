@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fetch: ডেটা আনা, ত্রুটি ধরা — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="fetch 404-এ reject করে না — এই একটা ভুলে অনেক সাইট ফাঁকা পেজ দেখায়।">
+  <meta property="og:title" content="fetch: ডেটা আনা, ত্রুটি ধরা">
+  <meta property="og:description" content="fetch 404-এ reject করে না — এই একটা ভুলে অনেক সাইট ফাঁকা পেজ দেখায়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/fetch-api/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>fetch: ডেটা আনা, ত্রুটি ধরা</h1>
+<p class="lead">fetch 404-এ reject করে না — এই একটা ভুলে অনেক সাইট ফাঁকা পেজ দেখায়।</p>
+<div class="prose">
+<h2>মূল নিয়ম</h2><p>response.ok দেখে নিজে যাচাই করুন; network ব্যর্থতাই কেবল throw করে। abort আর timeout-ও নিজে সামলাতে হয়।</p>
+<h2>async/await</h2><p>try/catch দিয়ে পরিষ্কার কোড; লোডিং অবস্থা UI-তে দেখান, নাহয় ব্যবহারকারী ভাবে কিছু হয়নি।</p>
+<h2>ক্যাশ</h2><p>ব্রাউজার ক্যাশ কাজে লাগাতে সঠিক হেডার দিন; ডেটা বদলায় না এমন ফাইলে versioned নাম।</p>
+<pre><code>async function load(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}</code></pre>
+<p><span class="tag">javascript</span><span class="tag">fetch</span><span class="tag">async</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/events/">← ইভেন্ট ও ডেলিগেশন</a><a class="next" href="/webdev-site/javascript/modules/">ES মডিউল: ভাগ করে রাখা কোড →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Pages: শূন্য খরচে হোস্টিং — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="স্ট্যাটিক সাইটের জন্য সবচেয়ে সহজ বিনামূল্যের হোস্ট।">
+  <meta property="og:title" content="GitHub Pages: শূন্য খরচে হোস্টিং">
+  <meta property="og:description" content="স্ট্যাটিক সাইটের জন্য সবচেয়ে সহজ বিনামূল্যের হোস্ট।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/ship/github-pages/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/ship/">প্রকাশ ও হোস্টিং</a></nav>
+<article><h1>GitHub Pages: শূন্য খরচে হোস্টিং</h1>
+<p class="lead">স্ট্যাটিক সাইটের জন্য সবচেয়ে সহজ বিনামূল্যের হোস্ট।</p>
+<div class="prose">
+<h2>শর্ত</h2><p>পাবলিক রিপো + স্ট্যাটিক ফাইল; স্ক্রিনে build চালায় না (Jekyll বাদে)। পাবলিক রিপোতেই বিনামূল্যে — নিরাপদ থাকতে কোনো গোপন তথ্য ফাইলে নয়।</p>
+<h2>সেটিং</h2><p>Settings → Pages → Source: branch main, folder / (root)। কয়েক মিনিটে https://&lt;user&gt;.github.io/&lt;repo&gt;/ লাইভ।</p>
+<h2>ফাঁদ</h2><p>সাব-পাথে হোস্ট হয়, তাই অ্যাবসোলিউট পাথ /assets/ ভাঙে — /repo-name/assets/ ব্যবহার করুন। .nojekyll দিলে Jekyll এড়ানো যায়।</p>
+<h2>আপডেট</h2><p>push করলেই নতুন ভার্সন; gh দিয়ে Actions থেকে ডিপ্লয়-স্টেটাস দেখা যায়।</p>
+<pre><code>gh api -X POST repos/{owner}/{repo}/pages \
+  -f &#x27;source[branch]=main&#x27; -f &#x27;source[path]=/&#x27;
+# লাইভ যাচাই
+curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; https://{owner}.github.io/{repo}/</code></pre>
+<p><span class="tag">github-pages</span><span class="tag">hosting</span><span class="tag">deploy</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/ship/git-basics/">← Git: দৈনিক পাঁচ কমান্ড</a><a class="next" href="/webdev-site/ship/caching/">ক্যাশ হেডার: দ্রুত রিপিট ভিজিট →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

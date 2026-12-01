@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ইভেন্ট ও ডেলিগেশন — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="প্রতিটি আইটেমে লিসেনার নয় — অভিভাবক একটাই যথেষ্ট।">
+  <meta property="og:title" content="ইভেন্ট ও ডেলিগেশন">
+  <meta property="og:description" content="প্রতিটি আইটেমে লিসেনার নয় — অভিভাবক একটাই যথেষ্ট।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/events/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>ইভেন্ট ও ডেলিগেশন</h1>
+<p class="lead">প্রতিটি আইটেমে লিসেনার নয় — অভিভাবক একটাই যথেষ্ট।</p>
+<div class="prose">
+<h2>ডেলিগেশন</h2><p>তালিকা বড় হলে প্রতিটি লিঙ্কে handler বসানো ব্যয়বহুল। প্যারেন্টে এক handler রেখে event.target দিয়ে বের করুন কোন আইটেম।</p>
+<h2>closest দিয়ে</h2><p>event.target.closest(&#x27;a&#x27;) দিয়ে নিকটতম লিংক ধরুন; ভেতরের span-এ ক্লিক হলেও কাজ করবে।</p>
+<h2>প্যাসিভ</h2><p>স্ক্রল/টাচ লিসেনারে { passive: true } দিন, নাহয় স্ক্রল আটকে যায়। preventDefault দরকার হলে প্যাসিভ দেবেন না।</p>
+<pre><code>document.querySelector(&#x27;#list&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
+  const link = e.target.closest(&#x27;a&#x27;);
+  if (!link) return;
+  console.log(&#x27;clicked&#x27;, link.href);
+});</code></pre>
+<p><span class="tag">javascript</span><span class="tag">events</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/dom-basics/">← DOM: বাছাই ও পরিবর্তন</a><a class="next" href="/webdev-site/javascript/fetch-api/">fetch: ডেটা আনা, ত্রুটি ধরা →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

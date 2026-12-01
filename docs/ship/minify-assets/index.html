@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অ্যাসেট ছোট করা — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="CSS/JS minify আর ছবি সংকোচন — সবচেয়ে সহজ দুটো জয়।">
+  <meta property="og:title" content="অ্যাসেট ছোট করা">
+  <meta property="og:description" content="CSS/JS minify আর ছবি সংকোচন — সবচেয়ে সহজ দুটো জয়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/ship/minify-assets/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/ship/">প্রকাশ ও হোস্টিং</a></nav>
+<article><h1>অ্যাসেট ছোট করা</h1>
+<p class="lead">CSS/JS minify আর ছবি সংকোচন — সবচেয়ে সহজ দুটো জয়।</p>
+<div class="prose">
+<h2>কী লাভ</h2><p>CSS/JS ৩০-৬০% ছোট হয়, কিন্তু ছবি আর ফন্টের পাশে সেটি ছোট লাভ। আগে ছবি ঠিক করুন, তারপর কোড।</p>
+<h2>কীভাবে</h2><p>বিল্ড ধাপে এইচটিএমএল/CSS/JS ছোট করুন; ব্রাউজারে gzip/brotli GitHub Pages নিজেই দেয়।</p>
+<h2>কী করবেন না</h2><p>সোর্স ফাইল minify করে রাখবেন না — ডিবাগ অসম্ভব হয়। dist/ আলাদা রাখুন, সোর্স Git-এ।</p>
+<pre><code># সোর্স → dist
+python3 build_pages.py            # এইচটিএমএল বানায়
+# CSS/JS minify (বিল্ডে)
+python3 -c &quot;import re,sys;print(re.sub(r&#x27;\\s+&#x27;,&#x27; &#x27;,open(&#x27;theme.css&#x27;).read()))&quot; &gt; dist/assets/theme.css</code></pre>
+<p><span class="tag">performance</span><span class="tag">minify</span><span class="tag">build</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/ship/caching/">← ক্যাশ হেডার: দ্রুত রিপিট ভিজিট</a><a class="next" href="/webdev-site/ship/lighthouse/">Lighthouse: চারটি স্কোর →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

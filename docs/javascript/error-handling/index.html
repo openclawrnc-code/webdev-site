@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="console.error লুকিয়ে রাখে; ব্যবহারকারীকে দেখাতে হয় কী হয়েছে আর কী করবে।">
+  <meta property="og:title" content="ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে">
+  <meta property="og:description" content="console.error লুকিয়ে রাখে; ব্যবহারকারীকে দেখাতে হয় কী হয়েছে আর কী করবে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/error-handling/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে</h1>
+<p class="lead">console.error লুকিয়ে রাখে; ব্যবহারকারীকে দেখাতে হয় কী হয়েছে আর কী করবে।</p>
+<div class="prose">
+<h2>তিন স্তর</h2><p>যেখানে সম্ভব আগেই ঠেকান (ভ্যালিডেশন), যেখানে অসম্ভব সেখানে ধরে বার্তা দিন, আর অপ্রত্যাশিত ত্রুটির জন্য একটা গ্লোবাল handler রাখুন।</p>
+<h2>বার্তার ভাষা</h2><p>&quot;Error 500&quot; নয়; &quot;তালিকা আনা যায়নি — আবার চেষ্টা করুন&quot; + একটা রিট্রাই বাটন।</p>
+<h2>লগ</h2><p>সার্ভারে পাঠানোর আগে সংবেদনশীল তথ্য (টোকেন, ইমেইল) ছেঁটে ফেলুন।</p>
+<pre><code>window.addEventListener(&#x27;unhandledrejection&#x27;, e =&gt; {
+  console.error(&#x27;অপ্রত্যাশিত:&#x27;, e.reason?.message);
+  showToast(&#x27;কিছু একটা ভুল হয়েছে — আবার চেষ্টা করুন&#x27;);
+});</code></pre>
+<p><span class="tag">javascript</span><span class="tag">errors</span><span class="tag">ux</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/state-pattern/">← ছোট স্টেট, পরিষ্কার প্যাটার্ন</a><a class="next" href="/webdev-site/a11y/focus-visible/">ফোকাস দেখা যাওয়া চাই →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

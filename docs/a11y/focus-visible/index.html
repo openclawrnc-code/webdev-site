@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফোকাস দেখা যাওয়া চাই — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="outline: none দিয়ে ফোকাস মোছা মানে কিবোর্ড ব্যবহারকারীকে অন্ধ করে দেওয়া।">
+  <meta property="og:title" content="ফোকাস দেখা যাওয়া চাই">
+  <meta property="og:description" content="outline: none দিয়ে ফোকাস মোছা মানে কিবোর্ড ব্যবহারকারীকে অন্ধ করে দেওয়া।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/focus-visible/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>ফোকাস দেখা যাওয়া চাই</h1>
+<p class="lead">outline: none দিয়ে ফোকাস মোছা মানে কিবোর্ড ব্যবহারকারীকে অন্ধ করে দেওয়া।</p>
+<div class="prose">
+<h2>কেন</h2><p>কিবোর্ডে Tab চাপলে কোথায় আছেন তা দেখতে পান শুধু ফোকাস রিং-এ। মাউস ব্যবহারকারীর জন্য সেটি বেমানান হলে :focus-visible দিয়ে আলাদা করুন।</p>
+<h2>সঠিক নিয়ম</h2><p>কখনো outline: none একা লিখবেন না — বদলে দৃশ্যমান বিকল্প দিন: 2px solid accent, offset 2px।</p>
+<h2>লুকানো জিনিস</h2><p>মেনু বন্ধ থাকলে display: none দিন, visibility: hidden-ও চলে; কিন্তু opacity: 0 রেখে দিলে ফোকাস আটকে থাকে।</p>
+<pre><code>:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }</code></pre>
+<p><span class="tag">a11y</span><span class="tag">focus</span><span class="tag">keyboard</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/error-handling/">← ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে</a><a class="next" href="/webdev-site/a11y/aria-basics/">ARIA: যতটা দরকার ততটাই →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

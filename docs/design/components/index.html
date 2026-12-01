@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="তিনটি কম্পোনেন্টই একটি সাইটের ৮০% — এদের ঠিক করলে বাকিটা সহজ।">
+  <meta property="og:title" content="কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম">
+  <meta property="og:description" content="তিনটি কম্পোনেন্টই একটি সাইটের ৮০% — এদের ঠিক করলে বাকিটা সহজ।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/components/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম</h1>
+<p class="lead">তিনটি কম্পোনেন্টই একটি সাইটের ৮০% — এদের ঠিক করলে বাকিটা সহজ।</p>
+<div class="prose">
+<h2>বাটন</h2><p>একটা .btn ভিত্তি, তারপর .btn--primary / .btn--ghost। প্রতিটি অবস্থা (hover, focus-visible, disabled) আলাদা করে ঠিক করুন।</p>
+<h2>কার্ড</h2><p>কার্ড = শিরোনাম + সারাংশ + লিংক। পুরো কার্ড ক্লিকযোগ্য করতে চাইলে ভেতরের লিংকের উপর ::after দিয়ে চাদর ফেলুন, nested link নয়।</p>
+<h2>শিরোনামের মাপ</h2><p>h1 থেকে h3 পর্যন্ত স্কেল টোকেন থেকে নিন; পেজে একটাই h1 রাখুন, সেকশনে h2, কার্ডে h3।</p>
+<pre><code>.card { position: relative; border: 1px solid var(--border); border-radius: .75rem; }
+.card a::after { content: &quot;&quot;; position: absolute; inset: 0; }
+.card:focus-within { outline: 2px solid var(--accent); }</code></pre>
+<p><span class="tag">components</span><span class="tag">css</span><span class="tag">ui</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/layout-grid/">← লেআউট: গ্রিড আর ফ্লেক্স</a><a class="next" href="/webdev-site/design/dark-mode/">ডার্ক মোড: টোকেন দিয়েই →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

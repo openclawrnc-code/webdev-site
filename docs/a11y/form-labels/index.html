@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফর্ম অ্যাক্সেসিবিলিটি — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="লেবেল, অবস্থা আর ত্রুটি — তিনটেই স্ক্রিন-রিডারে পৌঁছাতে হবে।">
+  <meta property="og:title" content="ফর্ম অ্যাক্সেসিবিলিটি">
+  <meta property="og:description" content="লেবেল, অবস্থা আর ত্রুটি — তিনটেই স্ক্রিন-রিডারে পৌঁছাতে হবে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/form-labels/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>ফর্ম অ্যাক্সেসিবিলিটি</h1>
+<p class="lead">লেবেল, অবস্থা আর ত্রুটি — তিনটেই স্ক্রিন-রিডারে পৌঁছাতে হবে।</p>
+<div class="prose">
+<h2>লেবেল ছাড়া ইনপুট</h2><p>প্লেসহোল্ডার প্রতিস্থাপন নয়; টাইপ শুরু করলেই সেটি মুছে যায় আর ব্যবহারকারী ভুলে যান কোন ঘরে কী লিখছেন।</p>
+<h2>বাধ্যতামূলক</h2><p>required অ্যাট্রিবিউট দিন; নিজের তারকা চিহ্নের সাথে লিখিত ব্যাখ্যাও রাখুন।</p>
+<h2>গ্রুপিং</h2><p>রেডিও/চেকবক্স দলে fieldset + legend ব্যবহার করুন, নাহয় কোন প্রশ্নের উত্তর তা বোঝা যায় না।</p>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;যোগাযোগের ধরন&lt;/legend&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;c&quot; value=&quot;email&quot; required&gt; ইমেইল&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;c&quot; value=&quot;phone&quot;&gt; ফোন&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+<p><span class="tag">a11y</span><span class="tag">forms</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/keyboard-nav/">← কিবোর্ড নেভিগেশন</a><a class="next" href="/webdev-site/a11y/alt-text/">alt লেখা: ছবির কাজ বোঝানো →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>টাইপোগ্রাফি: পড়ার আরাম — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="লাইন-দৈর্ঘ্য, লাইন-উচ্চতা আর মাপের স্কেল — তিনটে ঠিক থাকলে পেজ প্রাণ পায়।">
+  <meta property="og:title" content="টাইপোগ্রাফি: পড়ার আরাম">
+  <meta property="og:description" content="লাইন-দৈর্ঘ্য, লাইন-উচ্চতা আর মাপের স্কেল — তিনটে ঠিক থাকলে পেজ প্রাণ পায়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/typography/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>টাইপোগ্রাফি: পড়ার আরাম</h1>
+<p class="lead">লাইন-দৈর্ঘ্য, লাইন-উচ্চতা আর মাপের স্কেল — তিনটে ঠিক থাকলে পেজ প্রাণ পায়।</p>
+<div class="prose">
+<h2>মাপের স্কেল</h2><p>এলোমেলো ১৭px, ১৯px না; ১.২৫ অনুপাতে স্কেল বানান। clamp() দিয়ে স্ক্রিন অনুযায়ী মাপ দিন, মিডিয়া-কোয়েরির ঝামেলা কমে।</p>
+<h2>লাইন-দৈর্ঘ্য</h2><p>এক লাইনে ৪৫-৭৫ অক্ষরের বেশি হলে চোখ ফিরে আসতে কষ্ট হয়। max-width: 65ch দিয়ে থামান।</p>
+<h2>বাংলা লেখায়</h2><p>যোজক আর মাত্রার কারণে বাংলায় লাইন-উচ্চতা একটু বেশি লাগে — ১.৬ থেকে ১.৮। ফন্ট-ফ্যামিলিতে বাংলা ফন্ট আগে রাখুন।</p>
+<pre><code>body {
+  font-family: &quot;Noto Sans Bengali&quot;, system-ui, sans-serif;
+  font-size: clamp(1rem, .5rem + 1.2vw, 1.125rem);
+  line-height: 1.7;
+}
+.prose { max-width: 65ch; }</code></pre>
+<p><span class="tag">typography</span><span class="tag">css</span><span class="tag">readability</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/design-tokens/">← ডিজাইন টোকেন: একবার বদলালে সব পেজ</a><a class="next" href="/webdev-site/design/color-contrast/">রং ও কনট্রাস্ট: ৪.৫:১ নিয়ম →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

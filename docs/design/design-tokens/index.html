@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ডিজাইন টোকেন: একবার বদলালে সব পেজ — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="রং, ফাঁক, ফন্ট-মাপ — নাম দেওয়া চলকেই থেমে যায় ভুলভাল পিক্সেল।">
+  <meta property="og:title" content="ডিজাইন টোকেন: একবার বদলালে সব পেজ">
+  <meta property="og:description" content="রং, ফাঁক, ফন্ট-মাপ — নাম দেওয়া চলকেই থেমে যায় ভুলভাল পিক্সেল।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/design-tokens/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>ডিজাইন টোকেন: একবার বদলালে সব পেজ</h1>
+<p class="lead">রং, ফাঁক, ফন্ট-মাপ — নাম দেওয়া চলকেই থেমে যায় ভুলভাল পিক্সেল।</p>
+<div class="prose">
+<h2>কেন টোকেন</h2><p>একই সবুজ যদি সাত জায়গায় আলাদা HEX হয়ে থাকে, একটা বদলাতে সাতটা খোঁজা লাগে। :root-এ চলক রাখলে একটাই লাইন বদলায়।</p>
+<h2>কোন স্তর</h2><p>তিন স্তর যথেষ্ট: কাঁচা মান (--green-600), অর্থ (--accent), ব্যবহার (--link-color)। মাঝের স্তরটাই ডার্ক-মোডের চাবি।</p>
+<h2>নামকরণ</h2><p>রঙের নামে নয়, কাজের নামে রাখুন: --surface, --border, --text-muted। পরে থিম বদলালেও নাম মিথ্যা হয় না।</p>
+<pre><code>:root {
+  --green-600: #1a7f5a;
+  --accent: var(--green-600);
+  --surface: #ffffff;
+  --text: #16181d;
+  --space-3: .75rem;
+}
+[data-theme=&quot;dark&quot;] { --surface: #14161a; --text: #e8eaee; }</code></pre>
+<p><span class="tag">css</span><span class="tag">tokens</span><span class="tag">design-system</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/images-formats/">← ছবি: ফরম্যাট, আকার, লেজি লোড</a><a class="next" href="/webdev-site/design/typography/">টাইপোগ্রাফি: পড়ার আরাম →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

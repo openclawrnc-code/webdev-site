@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>লেআউট: গ্রিড আর ফ্লেক্স — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="গ্রিড দুই-মাত্রায়, ফ্লেক্স এক-মাত্রায় — কাজ বুঝে বাছাই করলেই কোড অর্ধেক।">
+  <meta property="og:title" content="লেআউট: গ্রিড আর ফ্লেক্স">
+  <meta property="og:description" content="গ্রিড দুই-মাত্রায়, ফ্লেক্স এক-মাত্রায় — কাজ বুঝে বাছাই করলেই কোড অর্ধেক।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/layout-grid/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>লেআউট: গ্রিড আর ফ্লেক্স</h1>
+<p class="lead">গ্রিড দুই-মাত্রায়, ফ্লেক্স এক-মাত্রায় — কাজ বুঝে বাছাই করলেই কোড অর্ধেক।</p>
+<div class="prose">
+<h2>কখন কী</h2><p>সারি আর কলাম একসাথে দরকার → grid। এক সারিতে আইটেম সাজানো → flex। দুটোই একসাথে ব্যবহার করা স্বাভাবিক।</p>
+<h2>অটো-রেসপন্সিভ</h2><p>repeat(auto-fit, minmax(16rem, 1fr)) দিয়ে কার্ড-গ্রিড মিডিয়া-কোয়েরি ছাড়াই ভাঙে।</p>
+<h2>মোবাইল আগে</h2><p>ছোট স্ক্রিনের নিয়ম আগে লিখুন, পরে min-width দিয়ে বাড়ান। উল্টো করলে ফোনেই বেশি CSS ঠেলা লাগে।</p>
+<pre><code>.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}</code></pre>
+<p><span class="tag">css</span><span class="tag">grid</span><span class="tag">flexbox</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/color-contrast/">← রং ও কনট্রাস্ট: ৪.৫:১ নিয়ম</a><a class="next" href="/webdev-site/design/components/">কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

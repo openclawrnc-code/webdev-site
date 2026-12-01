@@ -1,0 +1,820 @@
+{
+  "site": {
+    "name": "RNC274 ওয়েব নোটবুক",
+    "tagline": "ওয়েব ডেভেলপমেন্টের হাতে-কলমে নির্দেশিকা",
+    "description": "HTML, ডিজাইন সিস্টেম, জাভাস্ক্রিপ্ট, অ্যাক্সেসিবিলিটি আর হোস্টিং — এক জায়গায়, ছোট ছোট পাঠে।",
+    "lang": "bn",
+    "url": "https://openclawrnc-code.github.io/webdev-site",
+    "author": "bite001",
+    "built": "2026-12-01"
+  },
+  "sections": [
+    {
+      "slug": "foundations",
+      "title": "ভিত্তি",
+      "desc": "HTML কাঠামো, ফর্ম, URL আর ছবি — যে ভিতের উপর সব দাঁড়ায়।"
+    },
+    {
+      "slug": "design",
+      "title": "ডিজাইন সিস্টেম",
+      "desc": "টোকেন, টাইপোগ্রাফি, রং, গ্রিড আর কম্পোনেন্ট — একবার ঠিক করলে সব পেজে।"
+    },
+    {
+      "slug": "javascript",
+      "title": "জাভাস্ক্রিপ্ট",
+      "desc": "DOM, ইভেন্ট, fetch, মডিউল আর স্টেট — ছোট ভাগে ভাঙা।"
+    },
+    {
+      "slug": "a11y",
+      "title": "অ্যাক্সেসিবিলিটি",
+      "desc": "কিবোর্ড, ফোকাস, ARIA আর স্ক্রিন-রিডার — সবাই যেন ব্যবহার করতে পারে।"
+    },
+    {
+      "slug": "ship",
+      "title": "প্রকাশ ও হোস্টিং",
+      "desc": "Git, GitHub Pages, ক্যাশ, SEO আর দ্রুততার পরিমাপ।"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "html-structure",
+      "section": "foundations",
+      "title": "HTML ডকুমেন্টের কাঠামো",
+      "summary": "প্রতিটি পেজের শুরু একই ছাঁচে — doctype থেকে closing tag পর্যন্ত।",
+      "tags": [
+        "html",
+        "doctype",
+        "semantics"
+      ],
+      "sections": [
+        {
+          "h": "কেন কাঠামো আগে",
+          "p": "ব্রাউজার একটি HTML ফাইল পড়ে দুটি গাছ বানায়: DOM আর অ্যাক্সেসিবিলিটি ট্রি। কাঠামো পরিষ্কার হলে দুটোই সঠিক হয়, CSS লড়াই কমে, স্ক্রিন-রিডারও ঠিক জায়গায় পৌঁছায়।"
+        },
+        {
+          "h": "মূল ছাঁচ",
+          "p": "lang সরানোর ভুল সবচেয়ে সাধারণ: ব্রাউজার উচ্চারণ, হাইফেনেশন আর অনুবাদ এই একটি অ্যাট্রিবিউটের উপর নির্ভর করে।"
+        },
+        {
+          "h": "কখন বদলাবেন",
+          "p": "নতুন পেজে কাঠামো কখনো বদলাবেন না; শুধু head-এ title/description আর body-তে একটা main যোগ করুন। বাকিটা টেমপ্লেটের কাজ।"
+        }
+      ],
+      "code": "<!doctype html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>পেজের নাম — সাইটের নাম</title>\n  <meta name=\"description\" content=\"এক বাক্যে পেজের সারমর্ম\">\n  <link rel=\"stylesheet\" href=\"/assets/theme.css\">\n</head>\n<body>\n  <a class=\"skip\" href=\"#main\">মূল অংশে যান</a>\n  <header>…</header>\n  <main id=\"main\">…</main>\n  <footer>…</footer>\n</body>\n</html>"
+    },
+    {
+      "slug": "semantic-tags",
+      "section": "foundations",
+      "title": "সেমান্টিক ট্যাগ: div-এর বদলে অর্থ",
+      "summary": "header, nav, main, article, section, aside, footer — ব্রাউজার ও স্ক্রিন-রিডারকে কাজ বুঝিয়ে দিন।",
+      "tags": [
+        "html",
+        "semantics",
+        "landmarks"
+      ],
+      "sections": [
+        {
+          "h": "লাভ কী",
+          "p": "সেমান্টিক ল্যান্ডমার্ক থাকলে স্ক্রিন-রিডার ব্যবহারকারী এক কী-স্ট্রোকে সোজা main-এ লাফ দিতে পারেন। div দিয়ে বানানো পেজে সেই সুবিধা নেই।"
+        },
+        {
+          "h": "নিয়ম",
+          "p": "প্রতি পেজে ঠিক একটা main; একাধিক nav হলে aria-label দিয়ে আলাদা করুন; article স্বতন্ত্রভাবে বিতরণযোগ্য একক, section তার ভেতরের ভাগ।"
+        },
+        {
+          "h": "ভুল ধরার সহজ উপায়",
+          "p": "পেজের আউটলাইন লিখে দেখুন — বুলেট তালিকায় গল্পটা বোঝা যায় কি না। না গেলে ট্যাগ বদলান, ক্লাস নয়।"
+        }
+      ],
+      "code": "<main id=\"main\">\n  <nav aria-label=\"পাঠ-তালিকা\"><a href=\"#part1\">১ম অংশ</a></nav>\n  <article>\n    <h1>শিরোনাম</h1>\n    <section aria-labelledby=\"s1\">\n      <h2 id=\"s1\">উপশিরোনাম</h2>\n    </section>\n  </article>\n</main>"
+    },
+    {
+      "slug": "forms",
+      "section": "foundations",
+      "title": "ফর্ম: লেবেল, ভ্যালিডেশন, ত্রুটি",
+      "summary": "প্রতিটি ইনপুটের লেবেল থাকা বাধ্যতামূলক — placeholder লেবেল নয়।",
+      "tags": [
+        "html",
+        "forms",
+        "validation"
+      ],
+      "sections": [
+        {
+          "h": "লেবেল তিন উপায়",
+          "p": "লেবেল টেক্সটে tap করলেই ইনপুট ফোকাস হয়, তাই এটি টাচ-স্ক্রিনে সত্যিই কাজে লাগে। for ও id জোড়া রাখুন, নাহয় ইনপুট লেবেলের ভেতরে রাখুন।"
+        },
+        {
+          "h": "ভ্যালিডেশন",
+          "p": "required, type=\"email\", minlength — ব্রাউজারের নিজের যাচাই বিনামূল্যে পাওয়া যায়। জাভাস্ক্রিপ্ট দিয়ে সব প্রতিস্থাপন করবেন না, শুধু বাড়তি নিয়ম দিন।"
+        },
+        {
+          "h": "ত্রুটি দেখানো",
+          "p": "ত্রুটি সবসময় লেবেল ও ইনপুটের কাছে রাখুন, aria-describedby দিয়ে জুড়ে দিন; পুরো পেজের উপরে একটাই বার্তা রাখলে দৃষ্টি প্রতিবন্ধীরা হারিয়ে যান।"
+        }
+      ],
+      "code": "<label for=\"email\">ইমেইল</label>\n<input id=\"email\" name=\"email\" type=\"email\"\n       required aria-describedby=\"email-hint\">\n<p id=\"email-hint\" class=\"hint\">যেমন: name@example.com</p>"
+    },
+    {
+      "slug": "meta-seo",
+      "section": "foundations",
+      "title": "মেটা ট্যাগ ও সার্চ ফলাফল",
+      "summary": "title, description আর Open Graph — কেউ পেজটা খুঁজে পাবে কি না তার অর্ধেক এখানে।",
+      "tags": [
+        "seo",
+        "meta",
+        "search"
+      ],
+      "sections": [
+        {
+          "h": "তিনটি করণীয়",
+          "p": "প্রতি পেজে ইউনিক title (৫০-৬০ অক্ষর), এক বাক্যের description, আর একটাই h1। বাকি অর্ধেক কাজ ভালো লিংক আর রিয়েল কনটেন্টের।"
+        },
+        {
+          "h": "শেয়ার হলে কী দেখাবে",
+          "p": "Open Graph ট্যাগ ছাড়া মেসেজিং অ্যাপে শুধু URL দেখা যায়। og:title, og:description, og:image — তিনটিই দিন।"
+        },
+        {
+          "h": "সাবধান",
+          "p": "canonical ভুল করে দিলে সার্চ থেকে পেজ বাদ পড়ে। একাধিক আওয়ারলে স্ব-ক্যানোনিকাল রাখুন, আরও না।"
+        }
+      ],
+      "code": "<title>ফর্ম গাইড — RNC274 ওয়েব নোটবুক</title>\n<meta name=\"description\" content=\"লেবেল, ভ্যালিডেশন ও ত্রুটি দেখানোর হাতে-কলমে পদ্ধতি।\">\n<meta property=\"og:title\" content=\"ফর্ম গাইড\">\n<link rel=\"canonical\" href=\"https://example.com/forms/\">"
+    },
+    {
+      "slug": "urls-paths",
+      "section": "foundations",
+      "title": "URL আর রিলেটিভ পাথ",
+      "summary": "রুট পাথ বনাম রিলেটিভ পাথ — ভাঙা লিংকের নয়-নয় ভাগ এখানেই।",
+      "tags": [
+        "url",
+        "links",
+        "paths"
+      ],
+      "sections": [
+        {
+          "h": "তিন ধরনের পাথ",
+          "p": "/about/ রুট থেকে, ./about/ বর্তমান ফোল্ডার থেকে, ../about/ এক ধাপ উপরে। হোস্টিং-এ সাবডিরেক্টরি থাকলে রুট পাথ ভেঙে যেতে পারে।"
+        },
+        {
+          "h": "নিরাপদ নিয়ম",
+          "p": "GitHub Pages-এ সাইট sub-path-এ থাকে (/repo-name/)। তাই টেমপ্লেটে বেস URL এক জায়গায় রাখুন, জেনারেটর সেটি বসাবে।"
+        },
+        {
+          "h": "চেকার",
+          "p": "jargon এড়িয়ে: প্রতিটি লিংক ক্লিক না করে জেনারেটরের যাচাই ধাপে ফাইল-অস্তিত্ব পরীক্ষা করুন — দ্রুত আর নির্ভরযোগ্য।"
+        }
+      ],
+      "code": "BASE=\"/webdev-site\"   # হোস্টিং-নীতি\n<a href=\"${BASE}/foundations/\">ভিত্তি</a>\n<link rel=\"stylesheet\" href=\"${BASE}/assets/theme.css\">"
+    },
+    {
+      "slug": "images-formats",
+      "section": "foundations",
+      "title": "ছবি: ফরম্যাট, আকার, লেজি লোড",
+      "summary": "একটা ৪ MB JPEG পেজকে সেকেন্ডে শেষ করে দেয়; WebP আর width/height সব ঠিক করে দেয়।",
+      "tags": [
+        "images",
+        "webp",
+        "performance"
+      ],
+      "sections": [
+        {
+          "h": "ফরম্যাট বাছাই",
+          "p": "ফটো: WebP বা AVIF; আইকন/লোগো: SVG; স্বচ্ছ ছবি: PNG। সব ব্রাউজার AVIF না পড়লে <picture> দিয়ে ফলব্যাক দিন।"
+        },
+        {
+          "h": "সাইজ মাপা",
+          "p": "রেন্ডার হবে যা, ফাইলও ততটাই বড় রাখুন। ৩৫০px কার্ডে ২০০০px ছবি মানে অকারণ অপেক্ষা। srcset দিয়ে ডিভাইস অনুযায়ী বাছাই।"
+        },
+        {
+          "h": "লেআউট লাফ বন্ধ",
+          "p": "width আর height অ্যাট্রিবিউট সবসময় দিন, নাহয় ছবি লোডের সময় লেখা লাফিয়ে যায় (CLS)। নিচের ছবিতে loading=\"lazy\"।"
+        }
+      ],
+      "code": "<picture>\n  <source srcset=\"hero.avif\" type=\"image/avif\">\n  <img src=\"hero.webp\" width=\"1200\" height=\"630\"\n       alt=\"বর্ণনামূলক লেখা\" loading=\"lazy\" decoding=\"async\">\n</picture>"
+    },
+    {
+      "slug": "design-tokens",
+      "section": "design",
+      "title": "ডিজাইন টোকেন: একবার বদলালে সব পেজ",
+      "summary": "রং, ফাঁক, ফন্ট-মাপ — নাম দেওয়া চলকেই থেমে যায় ভুলভাল পিক্সেল।",
+      "tags": [
+        "css",
+        "tokens",
+        "design-system"
+      ],
+      "sections": [
+        {
+          "h": "কেন টোকেন",
+          "p": "একই সবুজ যদি সাত জায়গায় আলাদা HEX হয়ে থাকে, একটা বদলাতে সাতটা খোঁজা লাগে। :root-এ চলক রাখলে একটাই লাইন বদলায়।"
+        },
+        {
+          "h": "কোন স্তর",
+          "p": "তিন স্তর যথেষ্ট: কাঁচা মান (--green-600), অর্থ (--accent), ব্যবহার (--link-color)। মাঝের স্তরটাই ডার্ক-মোডের চাবি।"
+        },
+        {
+          "h": "নামকরণ",
+          "p": "রঙের নামে নয়, কাজের নামে রাখুন: --surface, --border, --text-muted। পরে থিম বদলালেও নাম মিথ্যা হয় না।"
+        }
+      ],
+      "code": ":root {\n  --green-600: #1a7f5a;\n  --accent: var(--green-600);\n  --surface: #ffffff;\n  --text: #16181d;\n  --space-3: .75rem;\n}\n[data-theme=\"dark\"] { --surface: #14161a; --text: #e8eaee; }"
+    },
+    {
+      "slug": "typography",
+      "section": "design",
+      "title": "টাইপোগ্রাফি: পড়ার আরাম",
+      "summary": "লাইন-দৈর্ঘ্য, লাইন-উচ্চতা আর মাপের স্কেল — তিনটে ঠিক থাকলে পেজ প্রাণ পায়।",
+      "tags": [
+        "typography",
+        "css",
+        "readability"
+      ],
+      "sections": [
+        {
+          "h": "মাপের স্কেল",
+          "p": "এলোমেলো ১৭px, ১৯px না; ১.২৫ অনুপাতে স্কেল বানান। clamp() দিয়ে স্ক্রিন অনুযায়ী মাপ দিন, মিডিয়া-কোয়েরির ঝামেলা কমে।"
+        },
+        {
+          "h": "লাইন-দৈর্ঘ্য",
+          "p": "এক লাইনে ৪৫-৭৫ অক্ষরের বেশি হলে চোখ ফিরে আসতে কষ্ট হয়। max-width: 65ch দিয়ে থামান।"
+        },
+        {
+          "h": "বাংলা লেখায়",
+          "p": "যোজক আর মাত্রার কারণে বাংলায় লাইন-উচ্চতা একটু বেশি লাগে — ১.৬ থেকে ১.৮। ফন্ট-ফ্যামিলিতে বাংলা ফন্ট আগে রাখুন।"
+        }
+      ],
+      "code": "body {\n  font-family: \"Noto Sans Bengali\", system-ui, sans-serif;\n  font-size: clamp(1rem, .5rem + 1.2vw, 1.125rem);\n  line-height: 1.7;\n}\n.prose { max-width: 65ch; }"
+    },
+    {
+      "slug": "color-contrast",
+      "section": "design",
+      "title": "রং ও কনট্রাস্ট: ৪.৫:১ নিয়ম",
+      "summary": "সুন্দর রং নয়, পড়া যায় এমন রং — WCAG-এর ন্যূনতম হিসাব।",
+      "tags": [
+        "color",
+        "contrast",
+        "wcag"
+      ],
+      "sections": [
+        {
+          "h": "নিয়মটা",
+          "p": "সাধারণ লেখায় ৪.৫:১, বড় লেখায় (২৪px+ বা বড় বোল্ড) ৩:১। ফোনের রোদে এই ন্যূনতমটুকুও কম মনে হয়।"
+        },
+        {
+          "h": "হালকা ধূসরের ফাঁদ",
+          "p": "#999 সাদার উপর প্রায় ২.৮:১ — বাস্তবে পড়া কষ্ট। --text-muted বানানোর সময় হিসাব করে নিন, চোখে নয়।"
+        },
+        {
+          "h": "শুধু রঙে নির্ভর নয়",
+          "p": "ত্রুটি লাল রঙে বোঝাবেন না শুধু; আইকন বা লেখাও দিন — রং-অন্ধ ব্যবহারকারীর জন্য।"
+        }
+      ],
+      "code": ".btn { background: #1a7f5a; color: #ffffff; }      /* 4.8:1 ✓ */\n.muted { color: #5b616e; }                    /* সাদার উপর 5.9:1 ✓ */\n.error { color: #b3261e; } .error::before { content: \"⚠ \"; }"
+    },
+    {
+      "slug": "layout-grid",
+      "section": "design",
+      "title": "লেআউট: গ্রিড আর ফ্লেক্স",
+      "summary": "গ্রিড দুই-মাত্রায়, ফ্লেক্স এক-মাত্রায় — কাজ বুঝে বাছাই করলেই কোড অর্ধেক।",
+      "tags": [
+        "css",
+        "grid",
+        "flexbox"
+      ],
+      "sections": [
+        {
+          "h": "কখন কী",
+          "p": "সারি আর কলাম একসাথে দরকার → grid। এক সারিতে আইটেম সাজানো → flex। দুটোই একসাথে ব্যবহার করা স্বাভাবিক।"
+        },
+        {
+          "h": "অটো-রেসপন্সিভ",
+          "p": "repeat(auto-fit, minmax(16rem, 1fr)) দিয়ে কার্ড-গ্রিড মিডিয়া-কোয়েরি ছাড়াই ভাঙে।"
+        },
+        {
+          "h": "মোবাইল আগে",
+          "p": "ছোট স্ক্রিনের নিয়ম আগে লিখুন, পরে min-width দিয়ে বাড়ান। উল্টো করলে ফোনেই বেশি CSS ঠেলা লাগে।"
+        }
+      ],
+      "code": ".grid {\n  display: grid;\n  gap: var(--space-3);\n  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));\n}"
+    },
+    {
+      "slug": "components",
+      "section": "design",
+      "title": "কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম",
+      "summary": "তিনটি কম্পোনেন্টই একটি সাইটের ৮০% — এদের ঠিক করলে বাকিটা সহজ।",
+      "tags": [
+        "components",
+        "css",
+        "ui"
+      ],
+      "sections": [
+        {
+          "h": "বাটন",
+          "p": "একটা .btn ভিত্তি, তারপর .btn--primary / .btn--ghost। প্রতিটি অবস্থা (hover, focus-visible, disabled) আলাদা করে ঠিক করুন।"
+        },
+        {
+          "h": "কার্ড",
+          "p": "কার্ড = শিরোনাম + সারাংশ + লিংক। পুরো কার্ড ক্লিকযোগ্য করতে চাইলে ভেতরের লিংকের উপর ::after দিয়ে চাদর ফেলুন, nested link নয়।"
+        },
+        {
+          "h": "শিরোনামের মাপ",
+          "p": "h1 থেকে h3 পর্যন্ত স্কেল টোকেন থেকে নিন; পেজে একটাই h1 রাখুন, সেকশনে h2, কার্ডে h3।"
+        }
+      ],
+      "code": ".card { position: relative; border: 1px solid var(--border); border-radius: .75rem; }\n.card a::after { content: \"\"; position: absolute; inset: 0; }\n.card:focus-within { outline: 2px solid var(--accent); }"
+    },
+    {
+      "slug": "dark-mode",
+      "section": "design",
+      "title": "ডার্ক মোড: টোকেন দিয়েই",
+      "summary": "আলাদা স্টাইলশিট নয় — একই টোকেন, অন্য মান।",
+      "tags": [
+        "css",
+        "dark-mode",
+        "theming"
+      ],
+      "sections": [
+        {
+          "h": "পদ্ধতি",
+          "p": "html-এ data-theme অ্যাট্রিবিউট; :root-এ হালকা মান, [data-theme=\"dark\"]-এ গাঢ়। কম্পোনেন্টে কখনো হার্ডকোড রং নয়।"
+        },
+        {
+          "h": "সিস্টেম অনুযায়ী",
+          "p": "prefers-color-scheme মিডিয়া-কোয়েরিতে প্রথম থিম ঠিক করুন, তারপর ব্যবহারকারীর পছন্দ localStorage-এ রাখুন।"
+        },
+        {
+          "h": "সাদা-কালোর বেশি",
+          "p": "ডার্ক মোডে শুধু রং উল্টালে ছবি আর ছায়া ভেঙে যায়; বর্ডার আর elevation আলাদা করে ঠিক করুন।"
+        }
+      ],
+      "code": "const setTheme = t => document.documentElement.dataset.theme = t;\nconst saved = localStorage.getItem('theme');\nsetTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));"
+    },
+    {
+      "slug": "dom-basics",
+      "section": "javascript",
+      "title": "DOM: বাছাই ও পরিবর্তন",
+      "summary": "querySelector দিয়ে খোঁজা, textContent দিয়ে লেখা — মূল দুই কাজ।",
+      "tags": [
+        "javascript",
+        "dom"
+      ],
+      "sections": [
+        {
+          "h": "বাছাই",
+          "p": "querySelector/querySelectorAll আধুনিক পথ। getElementById এখনো দ্রুত, কিন্তু পার্থক্য বাস্তবে নগণ্য।"
+        },
+        {
+          "h": "লেখা",
+          "p": "পাঠ লেখার জন্য textContent, HTML ঢোকাতে চাইলে innerHTML — কিন্তু ব্যবহারকারীর দেওয়া কোনো স্ট্রিং innerHTML-এ দেবেন না (XSS)।"
+        },
+        {
+          "h": "বদল",
+          "p": "classList.add/toggle, dataset দিয়ে অ্যাট্রিবিউট, style শুধু হিসাবের মানে। রং/ফাঁক CSS-এ থাকুক।"
+        }
+      ],
+      "code": "const list = document.querySelector('#list');\nlist.textContent = '';                 // পরিষ্কার\nfor (const item of items) {\n  const li = document.createElement('li');\n  li.textContent = item.title;          // নিরাপদ\n  list.append(li);\n}"
+    },
+    {
+      "slug": "events",
+      "section": "javascript",
+      "title": "ইভেন্ট ও ডেলিগেশন",
+      "summary": "প্রতিটি আইটেমে লিসেনার নয় — অভিভাবক একটাই যথেষ্ট।",
+      "tags": [
+        "javascript",
+        "events"
+      ],
+      "sections": [
+        {
+          "h": "ডেলিগেশন",
+          "p": "তালিকা বড় হলে প্রতিটি লিঙ্কে handler বসানো ব্যয়বহুল। প্যারেন্টে এক handler রেখে event.target দিয়ে বের করুন কোন আইটেম।"
+        },
+        {
+          "h": "closest দিয়ে",
+          "p": "event.target.closest('a') দিয়ে নিকটতম লিংক ধরুন; ভেতরের span-এ ক্লিক হলেও কাজ করবে।"
+        },
+        {
+          "h": "প্যাসিভ",
+          "p": "স্ক্রল/টাচ লিসেনারে { passive: true } দিন, নাহয় স্ক্রল আটকে যায়। preventDefault দরকার হলে প্যাসিভ দেবেন না।"
+        }
+      ],
+      "code": "document.querySelector('#list').addEventListener('click', e => {\n  const link = e.target.closest('a');\n  if (!link) return;\n  console.log('clicked', link.href);\n});"
+    },
+    {
+      "slug": "fetch-api",
+      "section": "javascript",
+      "title": "fetch: ডেটা আনা, ত্রুটি ধরা",
+      "summary": "fetch 404-এ reject করে না — এই একটা ভুলে অনেক সাইট ফাঁকা পেজ দেখায়।",
+      "tags": [
+        "javascript",
+        "fetch",
+        "async"
+      ],
+      "sections": [
+        {
+          "h": "মূল নিয়ম",
+          "p": "response.ok দেখে নিজে যাচাই করুন; network ব্যর্থতাই কেবল throw করে। abort আর timeout-ও নিজে সামলাতে হয়।"
+        },
+        {
+          "h": "async/await",
+          "p": "try/catch দিয়ে পরিষ্কার কোড; লোডিং অবস্থা UI-তে দেখান, নাহয় ব্যবহারকারী ভাবে কিছু হয়নি।"
+        },
+        {
+          "h": "ক্যাশ",
+          "p": "ব্রাউজার ক্যাশ কাজে লাগাতে সঠিক হেডার দিন; ডেটা বদলায় না এমন ফাইলে versioned নাম।"
+        }
+      ],
+      "code": "async function load(url) {\n  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}"
+    },
+    {
+      "slug": "modules",
+      "section": "javascript",
+      "title": "ES মডিউল: ভাগ করে রাখা কোড",
+      "summary": "একটা বড় ফাইল নয় — ছোট মডিউল, পরিষ্কার import/export।",
+      "tags": [
+        "javascript",
+        "modules",
+        "esm"
+      ],
+      "sections": [
+        {
+          "h": "শুরু",
+          "p": "script tag-এ type=\"module\" দিলেই import কাজ করে। মডিউল নিজে থেকেই defer আর strict-mode হয়।"
+        },
+        {
+          "h": "নাম দেওয়া বনাম ডিফল্ট",
+          "p": "নাম দেওয়া export একাধিক রাখা যায়, রিফ্যাক্টরে নিরাপদ। ডিফল্ট শুধু একটাই জিনিস বের করার সময়।"
+        },
+        {
+          "h": "পাথ",
+          "p": "ব্রাউজারে মডিউল পাথ নির্দিষ্ট রাখুন (./ বা / দিয়ে), বেয়ার নাম চলবে না — বান্ডলার ছাড়া।"
+        }
+      ],
+      "code": "// theme.js\nexport const applyTheme = t => document.documentElement.dataset.theme = t;\n\n// app.js\nimport { applyTheme } from './theme.js';\napplyTheme(localStorage.getItem('theme') ?? 'light');"
+    },
+    {
+      "slug": "state-pattern",
+      "section": "javascript",
+      "title": "ছোট স্টেট, পরিষ্কার প্যাটার্ন",
+      "summary": "একটা অবজেক্টে অবস্থা, একটা রেন্ডার ফাংশন — ফ্রেমওয়ার্ক ছাড়াই যথেষ্ট।",
+      "tags": [
+        "javascript",
+        "state",
+        "pattern"
+      ],
+      "sections": [
+        {
+          "h": "নিয়ম",
+          "p": "স্টেট আর DOM আলাদা রাখুন: স্টেট বদলান, তারপর রেন্ডার ডাকুন। সরাসরি DOM-এ সত্য রাখলে দুটো একদিন আলাদা কথা বলবে।"
+        },
+        {
+          "h": "ছোট উদাহরণ",
+          "p": "সার্চ বক্স, ফিল্টার, পেজিনেশন — এই তিনটে স্টেটেই ৯০% ছোট অ্যাপ চলবে।"
+        },
+        {
+          "h": "কখন লাইব্রেরি",
+          "p": "একাধিক ভিউ একই স্টেট শেয়ার করলে, বা রেন্ডার জটিল হলে তবেই ফ্রেমওয়ার্ক ভাবুন — আগে নয়।"
+        }
+      ],
+      "code": "const state = { q: '', page: 1, items: [] };\nfunction set(patch) { Object.assign(state, patch); render(); }\nfunction render() { /* state → DOM */ }"
+    },
+    {
+      "slug": "error-handling",
+      "section": "javascript",
+      "title": "ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে",
+      "summary": "console.error লুকিয়ে রাখে; ব্যবহারকারীকে দেখাতে হয় কী হয়েছে আর কী করবে।",
+      "tags": [
+        "javascript",
+        "errors",
+        "ux"
+      ],
+      "sections": [
+        {
+          "h": "তিন স্তর",
+          "p": "যেখানে সম্ভব আগেই ঠেকান (ভ্যালিডেশন), যেখানে অসম্ভব সেখানে ধরে বার্তা দিন, আর অপ্রত্যাশিত ত্রুটির জন্য একটা গ্লোবাল handler রাখুন।"
+        },
+        {
+          "h": "বার্তার ভাষা",
+          "p": "\"Error 500\" নয়; \"তালিকা আনা যায়নি — আবার চেষ্টা করুন\" + একটা রিট্রাই বাটন।"
+        },
+        {
+          "h": "লগ",
+          "p": "সার্ভারে পাঠানোর আগে সংবেদনশীল তথ্য (টোকেন, ইমেইল) ছেঁটে ফেলুন।"
+        }
+      ],
+      "code": "window.addEventListener('unhandledrejection', e => {\n  console.error('অপ্রত্যাশিত:', e.reason?.message);\n  showToast('কিছু একটা ভুল হয়েছে — আবার চেষ্টা করুন');\n});"
+    },
+    {
+      "slug": "focus-visible",
+      "section": "a11y",
+      "title": "ফোকাস দেখা যাওয়া চাই",
+      "summary": "outline: none দিয়ে ফোকাস মোছা মানে কিবোর্ড ব্যবহারকারীকে অন্ধ করে দেওয়া।",
+      "tags": [
+        "a11y",
+        "focus",
+        "keyboard"
+      ],
+      "sections": [
+        {
+          "h": "কেন",
+          "p": "কিবোর্ডে Tab চাপলে কোথায় আছেন তা দেখতে পান শুধু ফোকাস রিং-এ। মাউস ব্যবহারকারীর জন্য সেটি বেমানান হলে :focus-visible দিয়ে আলাদা করুন।"
+        },
+        {
+          "h": "সঠিক নিয়ম",
+          "p": "কখনো outline: none একা লিখবেন না — বদলে দৃশ্যমান বিকল্প দিন: 2px solid accent, offset 2px।"
+        },
+        {
+          "h": "লুকানো জিনিস",
+          "p": "মেনু বন্ধ থাকলে display: none দিন, visibility: hidden-ও চলে; কিন্তু opacity: 0 রেখে দিলে ফোকাস আটকে থাকে।"
+        }
+      ],
+      "code": ":focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }\n:focus:not(:focus-visible) { outline: none; }"
+    },
+    {
+      "slug": "aria-basics",
+      "section": "a11y",
+      "title": "ARIA: যতটা দরকার ততটাই",
+      "summary": "প্রথম নিয়ম: ARIA ব্যবহার করবেন না, যদি HTML-ই কাজটা করতে পারে।",
+      "tags": [
+        "a11y",
+        "aria",
+        "html"
+      ],
+      "sections": [
+        {
+          "h": "তিনটি অ্যাট্রিবিউট",
+          "p": "aria-label (নাম), aria-expanded (খোলা/বন্ধ), aria-live (পরিবর্তন ঘোষণা) — ছোট সাইটে এতেই বেশিরভাগ কাজ হয়।"
+        },
+        {
+          "h": "ভুল ব্যবহার",
+          "p": "div-এ role=\"button\" দিলে কিবোর্ডে Enter/Space কাজ করবে না; সত্যিকারের <button> ব্যবহার করুন।"
+        },
+        {
+          "h": "লাইভ অঞ্চল",
+          "p": "ফলাফল গোনা, টোস্ট বার্তা — aria-live=\"polite\" রেখে textContent বদলান, স্ক্রিন-রিডার পড়ে দেবে।"
+        }
+      ],
+      "code": "<p aria-live=\"polite\" id=\"status\"></p>\n<button aria-expanded=\"false\" aria-controls=\"menu\">মেনু</button>\n<ul id=\"menu\" hidden>…</ul>"
+    },
+    {
+      "slug": "keyboard-nav",
+      "section": "a11y",
+      "title": "কিবোর্ড নেভিগেশন",
+      "summary": "Tab, Shift+Tab, Enter, Escape — এই চারটে কাজ করলেই অর্ধেক পথ।",
+      "tags": [
+        "a11y",
+        "keyboard",
+        "ux"
+      ],
+      "sections": [
+        {
+          "h": "প্রাকৃতিক ক্রম",
+          "p": "DOM-এর ক্রমই ট্যাব-ক্রম। tabindex=\"3\" জাতীয় পজিটিভ মান দিয়ে গোলমাল করবেন না; শুধু -1 আর 0 ব্যবহার করুন।"
+        },
+        {
+          "h": "স্কিপ লিংক",
+          "p": "পেজের শুরুতেই \"মূল অংশে যান\" লিঙ্ক রাখুন, ফোকাস পেলে তবেই দেখা যাবে।"
+        },
+        {
+          "h": "মোডাল",
+          "p": "ডায়ালগ খুললে ফোকাস ভেতরে আটকান, Escape-এ বন্ধ করুন, বন্ধ হলে ফোকাস ফেরত দিন।"
+        }
+      ],
+      "code": ".skip { position: absolute; left: -999px; }\n.skip:focus { left: 1rem; top: 1rem; position: fixed; z-index: 99; }"
+    },
+    {
+      "slug": "form-labels",
+      "section": "a11y",
+      "title": "ফর্ম অ্যাক্সেসিবিলিটি",
+      "summary": "লেবেল, অবস্থা আর ত্রুটি — তিনটেই স্ক্রিন-রিডারে পৌঁছাতে হবে।",
+      "tags": [
+        "a11y",
+        "forms"
+      ],
+      "sections": [
+        {
+          "h": "লেবেল ছাড়া ইনপুট",
+          "p": "প্লেসহোল্ডার প্রতিস্থাপন নয়; টাইপ শুরু করলেই সেটি মুছে যায় আর ব্যবহারকারী ভুলে যান কোন ঘরে কী লিখছেন।"
+        },
+        {
+          "h": "বাধ্যতামূলক",
+          "p": "required অ্যাট্রিবিউট দিন; নিজের তারকা চিহ্নের সাথে লিখিত ব্যাখ্যাও রাখুন।"
+        },
+        {
+          "h": "গ্রুপিং",
+          "p": "রেডিও/চেকবক্স দলে fieldset + legend ব্যবহার করুন, নাহয় কোন প্রশ্নের উত্তর তা বোঝা যায় না।"
+        }
+      ],
+      "code": "<fieldset>\n  <legend>যোগাযোগের ধরন</legend>\n  <label><input type=\"radio\" name=\"c\" value=\"email\" required> ইমেইল</label>\n  <label><input type=\"radio\" name=\"c\" value=\"phone\"> ফোন</label>\n</fieldset>"
+    },
+    {
+      "slug": "alt-text",
+      "section": "a11y",
+      "title": "alt লেখা: ছবির কাজ বোঝানো",
+      "summary": "ছবি কী, নয় কী — বর্ণনা নয়, উদ্দেশ্য।",
+      "tags": [
+        "a11y",
+        "images",
+        "alt"
+      ],
+      "sections": [
+        {
+          "h": "নিয়ম",
+          "p": "তথ্যমূলক ছবিতে সংক্ষিপ্ত বর্ণনা; সাজসজ্জার ছবিতে alt=\"\" (খালি রাখুন, বাদ দেবেন না)।"
+        },
+        {
+          "h": "লেখার ধরন",
+          "p": "\"ছবি\" বা \"image of\" দিয়ে শুরু নয়। চার্ট হলে মূল প্রবণতাটাই লেখেন — সংখ্যাগুলো নয়।"
+        },
+        {
+          "h": "লিঙ্কের ভেতরের ছবি",
+          "p": "লিঙ্ক যদি ছবিই হয়, alt-ই লিঙ্কের নাম হবে; তাতে বোঝা যায় কোথায় যাবে।"
+        }
+      ],
+      "code": "<img src=\"chart.webp\" alt=\"২০২০ থেকে ২০২৬ পর্যন্ত ব্যবহারকারী তিন গুণ বেড়েছে\">\n<img src=\"divider.svg\" alt=\"\">"
+    },
+    {
+      "slug": "screen-reader-test",
+      "section": "a11y",
+      "title": "স্ক্রিন-রিডার দিয়ে নিজে পরীক্ষা",
+      "summary": "৫ মিনিটের পরীক্ষা: কিবোর্ড দিয়ে পুরো পেজ, তারপর ভয়েসওভার/TalkBack।",
+      "tags": [
+        "a11y",
+        "testing",
+        "screen-reader"
+      ],
+      "sections": [
+        {
+          "h": "প্রথম ধাপ",
+          "p": "মাউস দূরে রাখুন; Tab দিয়ে পেজের শেষ পর্যন্ত যান, সব লিঙ্ক/বাটন পাওয়া যাচ্ছে কি? ফোকাস হারিয়ে যাচ্ছে না তো?"
+        },
+        {
+          "h": "দ্বিতীয় ধাপ",
+          "p": "ফোনে TalkBack (Android) বা iOS-এ VoiceOver চালু করে শিরোনাম-তালিকা বের করুন — গঠন ঠিক থাকলে গল্প পরিষ্কার শোনাবে।"
+        },
+        {
+          "h": "তৃতীয় ধাপ",
+          "p": "জুম ২০০% করে দেখুন: লেখা কাটছে কি, লেআউট ভাঙছে কি। এটাই দ্রুততম বাস্তব পরীক্ষা।"
+        }
+      ],
+      "code": "# অ্যান্ড্রয়েডে TalkBack:\nSettings → Accessibility → TalkBack → On\n# ফায়ারফক্সে ফোকাস দেখতে:\nView → Zoom → 200%"
+    },
+    {
+      "slug": "git-basics",
+      "section": "ship",
+      "title": "Git: দৈনিক পাঁচ কমান্ড",
+      "summary": "status, add, commit, push, log — এতেই ছোট প্রজেক্ট চলে।",
+      "tags": [
+        "git",
+        "version-control"
+      ],
+      "sections": [
+        {
+          "h": "প্রতিদিনের ধারা",
+          "p": "কাজ করার আগে status, শেষে add -A, তারপর একটা অর্থপূর্ণ commit message, শেষে push। ছোট ছোট কমিট মানে ভুল ফেরানো সহজ।"
+        },
+        {
+          "h": "বার্তা",
+          "p": "বর্তমান কালে, কী বদলেছে তা লিখুন: \"add token page\" নয় \"adds token page\"। এক লাইনে ৭২ অক্ষরের মধ্যে।"
+        },
+        {
+          "h": "ফেরানো",
+          "p": "ভুল হলে git restore <file>; কমিট ফেলতে git revert <sha> — history নষ্ট না করে।"
+        }
+      ],
+      "code": "git status\ngit add -A\ngit commit -m \"adds forms guide\"\ngit push origin main\ngit log --oneline -5"
+    },
+    {
+      "slug": "github-pages",
+      "section": "ship",
+      "title": "GitHub Pages: শূন্য খরচে হোস্টিং",
+      "summary": "স্ট্যাটিক সাইটের জন্য সবচেয়ে সহজ বিনামূল্যের হোস্ট।",
+      "tags": [
+        "github-pages",
+        "hosting",
+        "deploy"
+      ],
+      "sections": [
+        {
+          "h": "শর্ত",
+          "p": "পাবলিক রিপো + স্ট্যাটিক ফাইল; স্ক্রিনে build চালায় না (Jekyll বাদে)। পাবলিক রিপোতেই বিনামূল্যে — নিরাপদ থাকতে কোনো গোপন তথ্য ফাইলে নয়।"
+        },
+        {
+          "h": "সেটিং",
+          "p": "Settings → Pages → Source: branch main, folder / (root)। কয়েক মিনিটে https://<user>.github.io/<repo>/ লাইভ।"
+        },
+        {
+          "h": "ফাঁদ",
+          "p": "সাব-পাথে হোস্ট হয়, তাই অ্যাবসোলিউট পাথ /assets/ ভাঙে — /repo-name/assets/ ব্যবহার করুন। .nojekyll দিলে Jekyll এড়ানো যায়।"
+        },
+        {
+          "h": "আপডেট",
+          "p": "push করলেই নতুন ভার্সন; gh দিয়ে Actions থেকে ডিপ্লয়-স্টেটাস দেখা যায়।"
+        }
+      ],
+      "code": "gh api -X POST repos/{owner}/{repo}/pages \\\n  -f 'source[branch]=main' -f 'source[path]=/'\n# লাইভ যাচাই\ncurl -s -o /dev/null -w '%{http_code}\\n' https://{owner}.github.io/{repo}/"
+    },
+    {
+      "slug": "caching",
+      "section": "ship",
+      "title": "ক্যাশ হেডার: দ্রুত রিপিট ভিজিট",
+      "summary": "সঠিক Cache-Control মানে ফিরে আসা দর্শক প্রায় সাথে সাথেই পেজ পান।",
+      "tags": [
+        "caching",
+        "http",
+        "performance"
+      ],
+      "sections": [
+        {
+          "h": "দুই ধরন ফাইল",
+          "p": "নাম বদলায় এমন অ্যাসেট (app.a1b2c3.css) এক বছরের জন্য immutable; HTML কখনো দীর্ঘ ক্যাশ নয়।"
+        },
+        {
+          "h": "মান",
+          "p": "অ্যাসেটে Cache-Control: public, max-age=31536000, immutable; HTML-এ no-cache (revalidate সবসময়)।"
+        },
+        {
+          "h": "GitHub Pages-এ",
+          "p": "হেডার কাস্টমাইজ করা যায় না — তাই ফাইলের নামে হ্যাশ দিয়ে ক্যাশ ভাঙুন (cache busting)।"
+        }
+      ],
+      "code": "/* app.<hash>.css */\nCache-Control: public, max-age=31536000, immutable\n\n/* index.html */\nCache-Control: no-cache"
+    },
+    {
+      "slug": "minify-assets",
+      "section": "ship",
+      "title": "অ্যাসেট ছোট করা",
+      "summary": "CSS/JS minify আর ছবি সংকোচন — সবচেয়ে সহজ দুটো জয়।",
+      "tags": [
+        "performance",
+        "minify",
+        "build"
+      ],
+      "sections": [
+        {
+          "h": "কী লাভ",
+          "p": "CSS/JS ৩০-৬০% ছোট হয়, কিন্তু ছবি আর ফন্টের পাশে সেটি ছোট লাভ। আগে ছবি ঠিক করুন, তারপর কোড।"
+        },
+        {
+          "h": "কীভাবে",
+          "p": "বিল্ড ধাপে এইচটিএমএল/CSS/JS ছোট করুন; ব্রাউজারে gzip/brotli GitHub Pages নিজেই দেয়।"
+        },
+        {
+          "h": "কী করবেন না",
+          "p": "সোর্স ফাইল minify করে রাখবেন না — ডিবাগ অসম্ভব হয়। dist/ আলাদা রাখুন, সোর্স Git-এ।"
+        }
+      ],
+      "code": "# সোর্স → dist\npython3 build_pages.py            # এইচটিএমএল বানায়\n# CSS/JS minify (বিল্ডে)\npython3 -c \"import re,sys;print(re.sub(r'\\\\s+',' ',open('theme.css').read()))\" > dist/assets/theme.css"
+    },
+    {
+      "slug": "lighthouse",
+      "section": "ship",
+      "title": "Lighthouse: চারটি স্কোর",
+      "summary": "Performance, Accessibility, Best Practices, SEO — কোনটা আগে ঠিক করবেন।",
+      "tags": [
+        "performance",
+        "lighthouse",
+        "audit"
+      ],
+      "sections": [
+        {
+          "h": "স্কোরের অর্থ",
+          "p": "৯০+ লক্ষ্য রাখুন, কিন্তু ১০০ নয় — বাস্তবে সংখ্যাটি ইনডেক্স, আর ব্যবহারকারীর ফোনই আসল বিচারক।"
+        },
+        {
+          "h": "প্রথমে কী",
+          "p": "Accessibility আর SEO সহজে ১০০ হয় (লেবেল, alt, title, meta)। Performance-এ ছবি আর অপ্রয়োজনীয় JS আগে সারান।"
+        },
+        {
+          "h": "মোবাইলে চালান",
+          "p": "ডেস্কটপ স্কোর সবসময় ভালো দেখায়; মোবাইল প্রোফাইলেই আসল ছবি।"
+        }
+      ],
+      "code": "# ফোনের ব্রাউজার দিয়েও দেখা যায়:\n# DevTools → Lighthouse → Mobile → Analyze\n# CLI থাকলে:\nlighthouse https://example.com --preset=desktop --quiet"
+    },
+    {
+      "slug": "sitemap-seo",
+      "section": "ship",
+      "title": "sitemap.xml আর robots.txt",
+      "summary": "সার্চ ইঞ্জিনকে পথ দেখানো — দুই ফাইল, দশ মিনিট।",
+      "tags": [
+        "seo",
+        "sitemap",
+        "robots"
+      ],
+      "sections": [
+        {
+          "h": "sitemap",
+          "p": "প্রতিটি পেজের URL আর lastmod; ৫০ হাজারের বেশি হলে ভাগ করুন। জেনারেটর নিজেই বানাতে পারে — হাতে লেখার দরকার নেই।"
+        },
+        {
+          "h": "robots.txt",
+          "p": "রুটে রাখুন; sitemap-এর ঠিকানা দিন। পুরো সাইট ব্লক করলে সার্চে কিছুই আসবে না — সাবধান।"
+        },
+        {
+          "h": "জমা দেওয়া",
+          "p": "Google Search Console-এ sitemap জমা দিন; শুধু ফাইল থাকলেই ইনডেক্স হয় না।"
+        }
+      ],
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/forms/</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>"
+    }
+  ]
+}

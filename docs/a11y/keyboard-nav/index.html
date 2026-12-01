@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কিবোর্ড নেভিগেশন — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="Tab, Shift+Tab, Enter, Escape — এই চারটে কাজ করলেই অর্ধেক পথ।">
+  <meta property="og:title" content="কিবোর্ড নেভিগেশন">
+  <meta property="og:description" content="Tab, Shift+Tab, Enter, Escape — এই চারটে কাজ করলেই অর্ধেক পথ।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/keyboard-nav/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>কিবোর্ড নেভিগেশন</h1>
+<p class="lead">Tab, Shift+Tab, Enter, Escape — এই চারটে কাজ করলেই অর্ধেক পথ।</p>
+<div class="prose">
+<h2>প্রাকৃতিক ক্রম</h2><p>DOM-এর ক্রমই ট্যাব-ক্রম। tabindex=&quot;3&quot; জাতীয় পজিটিভ মান দিয়ে গোলমাল করবেন না; শুধু -1 আর 0 ব্যবহার করুন।</p>
+<h2>স্কিপ লিংক</h2><p>পেজের শুরুতেই &quot;মূল অংশে যান&quot; লিঙ্ক রাখুন, ফোকাস পেলে তবেই দেখা যাবে।</p>
+<h2>মোডাল</h2><p>ডায়ালগ খুললে ফোকাস ভেতরে আটকান, Escape-এ বন্ধ করুন, বন্ধ হলে ফোকাস ফেরত দিন।</p>
+<pre><code>.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; position: fixed; z-index: 99; }</code></pre>
+<p><span class="tag">a11y</span><span class="tag">keyboard</span><span class="tag">ux</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/aria-basics/">← ARIA: যতটা দরকার ততটাই</a><a class="next" href="/webdev-site/a11y/form-labels/">ফর্ম অ্যাক্সেসিবিলিটি →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

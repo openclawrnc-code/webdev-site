@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>সেমান্টিক ট্যাগ: div-এর বদলে অর্থ — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="header, nav, main, article, section, aside, footer — ব্রাউজার ও স্ক্রিন-রিডারকে কাজ বুঝিয়ে দিন।">
+  <meta property="og:title" content="সেমান্টিক ট্যাগ: div-এর বদলে অর্থ">
+  <meta property="og:description" content="header, nav, main, article, section, aside, footer — ব্রাউজার ও স্ক্রিন-রিডারকে কাজ বুঝিয়ে দিন।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/semantic-tags/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>সেমান্টিক ট্যাগ: div-এর বদলে অর্থ</h1>
+<p class="lead">header, nav, main, article, section, aside, footer — ব্রাউজার ও স্ক্রিন-রিডারকে কাজ বুঝিয়ে দিন।</p>
+<div class="prose">
+<h2>লাভ কী</h2><p>সেমান্টিক ল্যান্ডমার্ক থাকলে স্ক্রিন-রিডার ব্যবহারকারী এক কী-স্ট্রোকে সোজা main-এ লাফ দিতে পারেন। div দিয়ে বানানো পেজে সেই সুবিধা নেই।</p>
+<h2>নিয়ম</h2><p>প্রতি পেজে ঠিক একটা main; একাধিক nav হলে aria-label দিয়ে আলাদা করুন; article স্বতন্ত্রভাবে বিতরণযোগ্য একক, section তার ভেতরের ভাগ।</p>
+<h2>ভুল ধরার সহজ উপায়</h2><p>পেজের আউটলাইন লিখে দেখুন — বুলেট তালিকায় গল্পটা বোঝা যায় কি না। না গেলে ট্যাগ বদলান, ক্লাস নয়।</p>
+<pre><code>&lt;main id=&quot;main&quot;&gt;
+  &lt;nav aria-label=&quot;পাঠ-তালিকা&quot;&gt;&lt;a href=&quot;#part1&quot;&gt;১ম অংশ&lt;/a&gt;&lt;/nav&gt;
+  &lt;article&gt;
+    &lt;h1&gt;শিরোনাম&lt;/h1&gt;
+    &lt;section aria-labelledby=&quot;s1&quot;&gt;
+      &lt;h2 id=&quot;s1&quot;&gt;উপশিরোনাম&lt;/h2&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+<p><span class="tag">html</span><span class="tag">semantics</span><span class="tag">landmarks</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/html-structure/">← HTML ডকুমেন্টের কাঠামো</a><a class="next" href="/webdev-site/foundations/forms/">ফর্ম: লেবেল, ভ্যালিডেশন, ত্রুটি →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

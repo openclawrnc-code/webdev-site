@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARIA: যতটা দরকার ততটাই — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="প্রথম নিয়ম: ARIA ব্যবহার করবেন না, যদি HTML-ই কাজটা করতে পারে।">
+  <meta property="og:title" content="ARIA: যতটা দরকার ততটাই">
+  <meta property="og:description" content="প্রথম নিয়ম: ARIA ব্যবহার করবেন না, যদি HTML-ই কাজটা করতে পারে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/aria-basics/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>ARIA: যতটা দরকার ততটাই</h1>
+<p class="lead">প্রথম নিয়ম: ARIA ব্যবহার করবেন না, যদি HTML-ই কাজটা করতে পারে।</p>
+<div class="prose">
+<h2>তিনটি অ্যাট্রিবিউট</h2><p>aria-label (নাম), aria-expanded (খোলা/বন্ধ), aria-live (পরিবর্তন ঘোষণা) — ছোট সাইটে এতেই বেশিরভাগ কাজ হয়।</p>
+<h2>ভুল ব্যবহার</h2><p>div-এ role=&quot;button&quot; দিলে কিবোর্ডে Enter/Space কাজ করবে না; সত্যিকারের &lt;button&gt; ব্যবহার করুন।</p>
+<h2>লাইভ অঞ্চল</h2><p>ফলাফল গোনা, টোস্ট বার্তা — aria-live=&quot;polite&quot; রেখে textContent বদলান, স্ক্রিন-রিডার পড়ে দেবে।</p>
+<pre><code>&lt;p aria-live=&quot;polite&quot; id=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;button aria-expanded=&quot;false&quot; aria-controls=&quot;menu&quot;&gt;মেনু&lt;/button&gt;
+&lt;ul id=&quot;menu&quot; hidden&gt;…&lt;/ul&gt;</code></pre>
+<p><span class="tag">a11y</span><span class="tag">aria</span><span class="tag">html</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/focus-visible/">← ফোকাস দেখা যাওয়া চাই</a><a class="next" href="/webdev-site/a11y/keyboard-nav/">কিবোর্ড নেভিগেশন →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

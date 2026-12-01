@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ডার্ক মোড: টোকেন দিয়েই — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="আলাদা স্টাইলশিট নয় — একই টোকেন, অন্য মান।">
+  <meta property="og:title" content="ডার্ক মোড: টোকেন দিয়েই">
+  <meta property="og:description" content="আলাদা স্টাইলশিট নয় — একই টোকেন, অন্য মান।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/dark-mode/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>ডার্ক মোড: টোকেন দিয়েই</h1>
+<p class="lead">আলাদা স্টাইলশিট নয় — একই টোকেন, অন্য মান।</p>
+<div class="prose">
+<h2>পদ্ধতি</h2><p>html-এ data-theme অ্যাট্রিবিউট; :root-এ হালকা মান, [data-theme=&quot;dark&quot;]-এ গাঢ়। কম্পোনেন্টে কখনো হার্ডকোড রং নয়।</p>
+<h2>সিস্টেম অনুযায়ী</h2><p>prefers-color-scheme মিডিয়া-কোয়েরিতে প্রথম থিম ঠিক করুন, তারপর ব্যবহারকারীর পছন্দ localStorage-এ রাখুন।</p>
+<h2>সাদা-কালোর বেশি</h2><p>ডার্ক মোডে শুধু রং উল্টালে ছবি আর ছায়া ভেঙে যায়; বর্ডার আর elevation আলাদা করে ঠিক করুন।</p>
+<pre><code>const setTheme = t =&gt; document.documentElement.dataset.theme = t;
+const saved = localStorage.getItem(&#x27;theme&#x27;);
+setTheme(saved || (matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;).matches ? &#x27;dark&#x27; : &#x27;light&#x27;));</code></pre>
+<p><span class="tag">css</span><span class="tag">dark-mode</span><span class="tag">theming</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/components/">← কম্পোনেন্ট: বাটন, কার্ড, শিরোনাম</a><a class="next" href="/webdev-site/javascript/dom-basics/">DOM: বাছাই ও পরিবর্তন →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

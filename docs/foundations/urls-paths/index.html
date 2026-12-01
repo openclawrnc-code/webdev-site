@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL আর রিলেটিভ পাথ — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="রুট পাথ বনাম রিলেটিভ পাথ — ভাঙা লিংকের নয়-নয় ভাগ এখানেই।">
+  <meta property="og:title" content="URL আর রিলেটিভ পাথ">
+  <meta property="og:description" content="রুট পাথ বনাম রিলেটিভ পাথ — ভাঙা লিংকের নয়-নয় ভাগ এখানেই।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/urls-paths/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>URL আর রিলেটিভ পাথ</h1>
+<p class="lead">রুট পাথ বনাম রিলেটিভ পাথ — ভাঙা লিংকের নয়-নয় ভাগ এখানেই।</p>
+<div class="prose">
+<h2>তিন ধরনের পাথ</h2><p>/about/ রুট থেকে, ./about/ বর্তমান ফোল্ডার থেকে, ../about/ এক ধাপ উপরে। হোস্টিং-এ সাবডিরেক্টরি থাকলে রুট পাথ ভেঙে যেতে পারে।</p>
+<h2>নিরাপদ নিয়ম</h2><p>GitHub Pages-এ সাইট sub-path-এ থাকে (/repo-name/)। তাই টেমপ্লেটে বেস URL এক জায়গায় রাখুন, জেনারেটর সেটি বসাবে।</p>
+<h2>চেকার</h2><p>jargon এড়িয়ে: প্রতিটি লিংক ক্লিক না করে জেনারেটরের যাচাই ধাপে ফাইল-অস্তিত্ব পরীক্ষা করুন — দ্রুত আর নির্ভরযোগ্য।</p>
+<pre><code>BASE=&quot;/webdev-site&quot;   # হোস্টিং-নীতি
+&lt;a href=&quot;${BASE}/foundations/&quot;&gt;ভিত্তি&lt;/a&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;${BASE}/assets/theme.css&quot;&gt;</code></pre>
+<p><span class="tag">url</span><span class="tag">links</span><span class="tag">paths</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/meta-seo/">← মেটা ট্যাগ ও সার্চ ফলাফল</a><a class="next" href="/webdev-site/foundations/images-formats/">ছবি: ফরম্যাট, আকার, লেজি লোড →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

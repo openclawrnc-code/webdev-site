@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ছোট স্টেট, পরিষ্কার প্যাটার্ন — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="একটা অবজেক্টে অবস্থা, একটা রেন্ডার ফাংশন — ফ্রেমওয়ার্ক ছাড়াই যথেষ্ট।">
+  <meta property="og:title" content="ছোট স্টেট, পরিষ্কার প্যাটার্ন">
+  <meta property="og:description" content="একটা অবজেক্টে অবস্থা, একটা রেন্ডার ফাংশন — ফ্রেমওয়ার্ক ছাড়াই যথেষ্ট।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/state-pattern/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>ছোট স্টেট, পরিষ্কার প্যাটার্ন</h1>
+<p class="lead">একটা অবজেক্টে অবস্থা, একটা রেন্ডার ফাংশন — ফ্রেমওয়ার্ক ছাড়াই যথেষ্ট।</p>
+<div class="prose">
+<h2>নিয়ম</h2><p>স্টেট আর DOM আলাদা রাখুন: স্টেট বদলান, তারপর রেন্ডার ডাকুন। সরাসরি DOM-এ সত্য রাখলে দুটো একদিন আলাদা কথা বলবে।</p>
+<h2>ছোট উদাহরণ</h2><p>সার্চ বক্স, ফিল্টার, পেজিনেশন — এই তিনটে স্টেটেই ৯০% ছোট অ্যাপ চলবে।</p>
+<h2>কখন লাইব্রেরি</h2><p>একাধিক ভিউ একই স্টেট শেয়ার করলে, বা রেন্ডার জটিল হলে তবেই ফ্রেমওয়ার্ক ভাবুন — আগে নয়।</p>
+<pre><code>const state = { q: &#x27;&#x27;, page: 1, items: [] };
+function set(patch) { Object.assign(state, patch); render(); }
+function render() { /* state → DOM */ }</code></pre>
+<p><span class="tag">javascript</span><span class="tag">state</span><span class="tag">pattern</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/modules/">← ES মডিউল: ভাগ করে রাখা কোড</a><a class="next" href="/webdev-site/javascript/error-handling/">ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

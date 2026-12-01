@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML ডকুমেন্টের কাঠামো — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="প্রতিটি পেজের শুরু একই ছাঁচে — doctype থেকে closing tag পর্যন্ত।">
+  <meta property="og:title" content="HTML ডকুমেন্টের কাঠামো">
+  <meta property="og:description" content="প্রতিটি পেজের শুরু একই ছাঁচে — doctype থেকে closing tag পর্যন্ত।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/html-structure/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>HTML ডকুমেন্টের কাঠামো</h1>
+<p class="lead">প্রতিটি পেজের শুরু একই ছাঁচে — doctype থেকে closing tag পর্যন্ত।</p>
+<div class="prose">
+<h2>কেন কাঠামো আগে</h2><p>ব্রাউজার একটি HTML ফাইল পড়ে দুটি গাছ বানায়: DOM আর অ্যাক্সেসিবিলিটি ট্রি। কাঠামো পরিষ্কার হলে দুটোই সঠিক হয়, CSS লড়াই কমে, স্ক্রিন-রিডারও ঠিক জায়গায় পৌঁছায়।</p>
+<h2>মূল ছাঁচ</h2><p>lang সরানোর ভুল সবচেয়ে সাধারণ: ব্রাউজার উচ্চারণ, হাইফেনেশন আর অনুবাদ এই একটি অ্যাট্রিবিউটের উপর নির্ভর করে।</p>
+<h2>কখন বদলাবেন</h2><p>নতুন পেজে কাঠামো কখনো বদলাবেন না; শুধু head-এ title/description আর body-তে একটা main যোগ করুন। বাকিটা টেমপ্লেটের কাজ।</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;bn&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;পেজের নাম — সাইটের নাম&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;এক বাক্যে পেজের সারমর্ম&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/theme.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;মূল অংশে যান&lt;/a&gt;
+  &lt;header&gt;…&lt;/header&gt;
+  &lt;main id=&quot;main&quot;&gt;…&lt;/main&gt;
+  &lt;footer&gt;…&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><span class="tag">html</span><span class="tag">doctype</span><span class="tag">semantics</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><span></span><a class="next" href="/webdev-site/foundations/semantic-tags/">সেমান্টিক ট্যাগ: div-এর বদলে অর্থ →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

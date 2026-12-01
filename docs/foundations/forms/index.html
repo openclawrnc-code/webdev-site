@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফর্ম: লেবেল, ভ্যালিডেশন, ত্রুটি — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="প্রতিটি ইনপুটের লেবেল থাকা বাধ্যতামূলক — placeholder লেবেল নয়।">
+  <meta property="og:title" content="ফর্ম: লেবেল, ভ্যালিডেশন, ত্রুটি">
+  <meta property="og:description" content="প্রতিটি ইনপুটের লেবেল থাকা বাধ্যতামূলক — placeholder লেবেল নয়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/forms/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>ফর্ম: লেবেল, ভ্যালিডেশন, ত্রুটি</h1>
+<p class="lead">প্রতিটি ইনপুটের লেবেল থাকা বাধ্যতামূলক — placeholder লেবেল নয়।</p>
+<div class="prose">
+<h2>লেবেল তিন উপায়</h2><p>লেবেল টেক্সটে tap করলেই ইনপুট ফোকাস হয়, তাই এটি টাচ-স্ক্রিনে সত্যিই কাজে লাগে। for ও id জোড়া রাখুন, নাহয় ইনপুট লেবেলের ভেতরে রাখুন।</p>
+<h2>ভ্যালিডেশন</h2><p>required, type=&quot;email&quot;, minlength — ব্রাউজারের নিজের যাচাই বিনামূল্যে পাওয়া যায়। জাভাস্ক্রিপ্ট দিয়ে সব প্রতিস্থাপন করবেন না, শুধু বাড়তি নিয়ম দিন।</p>
+<h2>ত্রুটি দেখানো</h2><p>ত্রুটি সবসময় লেবেল ও ইনপুটের কাছে রাখুন, aria-describedby দিয়ে জুড়ে দিন; পুরো পেজের উপরে একটাই বার্তা রাখলে দৃষ্টি প্রতিবন্ধীরা হারিয়ে যান।</p>
+<pre><code>&lt;label for=&quot;email&quot;&gt;ইমেইল&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;
+       required aria-describedby=&quot;email-hint&quot;&gt;
+&lt;p id=&quot;email-hint&quot; class=&quot;hint&quot;&gt;যেমন: name@example.com&lt;/p&gt;</code></pre>
+<p><span class="tag">html</span><span class="tag">forms</span><span class="tag">validation</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/semantic-tags/">← সেমান্টিক ট্যাগ: div-এর বদলে অর্থ</a><a class="next" href="/webdev-site/foundations/meta-seo/">মেটা ট্যাগ ও সার্চ ফলাফল →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

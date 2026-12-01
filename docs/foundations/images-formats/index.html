@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ছবি: ফরম্যাট, আকার, লেজি লোড — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="একটা ৪ MB JPEG পেজকে সেকেন্ডে শেষ করে দেয়; WebP আর width/height সব ঠিক করে দেয়।">
+  <meta property="og:title" content="ছবি: ফরম্যাট, আকার, লেজি লোড">
+  <meta property="og:description" content="একটা ৪ MB JPEG পেজকে সেকেন্ডে শেষ করে দেয়; WebP আর width/height সব ঠিক করে দেয়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/images-formats/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>ছবি: ফরম্যাট, আকার, লেজি লোড</h1>
+<p class="lead">একটা ৪ MB JPEG পেজকে সেকেন্ডে শেষ করে দেয়; WebP আর width/height সব ঠিক করে দেয়।</p>
+<div class="prose">
+<h2>ফরম্যাট বাছাই</h2><p>ফটো: WebP বা AVIF; আইকন/লোগো: SVG; স্বচ্ছ ছবি: PNG। সব ব্রাউজার AVIF না পড়লে &lt;picture&gt; দিয়ে ফলব্যাক দিন।</p>
+<h2>সাইজ মাপা</h2><p>রেন্ডার হবে যা, ফাইলও ততটাই বড় রাখুন। ৩৫০px কার্ডে ২০০০px ছবি মানে অকারণ অপেক্ষা। srcset দিয়ে ডিভাইস অনুযায়ী বাছাই।</p>
+<h2>লেআউট লাফ বন্ধ</h2><p>width আর height অ্যাট্রিবিউট সবসময় দিন, নাহয় ছবি লোডের সময় লেখা লাফিয়ে যায় (CLS)। নিচের ছবিতে loading=&quot;lazy&quot;।</p>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset=&quot;hero.avif&quot; type=&quot;image/avif&quot;&gt;
+  &lt;img src=&quot;hero.webp&quot; width=&quot;1200&quot; height=&quot;630&quot;
+       alt=&quot;বর্ণনামূলক লেখা&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/picture&gt;</code></pre>
+<p><span class="tag">images</span><span class="tag">webp</span><span class="tag">performance</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/urls-paths/">← URL আর রিলেটিভ পাথ</a><a class="next" href="/webdev-site/design/design-tokens/">ডিজাইন টোকেন: একবার বদলালে সব পেজ →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-01</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>
