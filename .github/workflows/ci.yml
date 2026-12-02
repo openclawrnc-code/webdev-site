@@ -1,0 +1,39 @@
+name: ci
+
+# কেন: "HTTP 200 = কাজ শেষ" নয়। প্রতিটি পুশে সাইটটা নতুন করে বিল্ড হয়,
+# তারপর verify.py লিংক/অ্যাসেট/সার্চ-ইনডেক্স/HTTP সব যাচাই করে।
+# VERIFY_FAIL হলে রান লাল — লোকাল মেশিনে ভুলে যাওয়া যাচাই আর লুকিয়ে থাকবে না।
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build pages (fresh, 50-page budget)
+        run: python3 build_pages.py --clean --limit 50
+
+      - name: Verify structure, links, assets, search index, HTTP
+        run: python3 verify.py --http
+
+      - name: Upload built site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: docs
+          retention-days: 7
