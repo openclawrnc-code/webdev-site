@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>রেসপন্সিভ: ব্রেকপয়েন্ট কতটা লাগে — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="মোবাইল-ফার্স্ট লেখা আর দুই-তিনটি ব্রেকপয়েন্টেই বেশিরভাগ সাইট ঠিকঠাক চলে।">
+  <meta property="og:title" content="রেসপন্সিভ: ব্রেকপয়েন্ট কতটা লাগে">
+  <meta property="og:description" content="মোবাইল-ফার্স্ট লেখা আর দুই-তিনটি ব্রেকপয়েন্টেই বেশিরভাগ সাইট ঠিকঠাক চলে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/responsive-layout/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>রেসপন্সিভ: ব্রেকপয়েন্ট কতটা লাগে</h1>
+<p class="lead">মোবাইল-ফার্স্ট লেখা আর দুই-তিনটি ব্রেকপয়েন্টেই বেশিরভাগ সাইট ঠিকঠাক চলে।</p>
+<div class="prose">
+<h2>চারটার বেশি নয়</h2><p>ডিফল্ট (ছোট পর্দা), 640px, 900px, 1200px — এই চারটাই যথেষ্ট। ডিভাইসের নাম ধরে ভাগ করবেন না (&quot;iPhone&quot; ব্রেকপয়েন্ট নয়): পর্দার প্রস্থ একমাত্র মাপকাঠি।</p>
+<h2>min-width দিয়ে</h2><p>ছোট পর্দার স্টাইলই ডিফল্ট, বড় পর্দায় যোগ করুন — @media (min-width: 640px)। উল্টো পথে (max-width) গেলে বড় পর্দার জন্য base লিখে ছোটর জন্য টানা override করতে হয়, কোড বাড়ে আর ভুলও বাড়ে।</p>
+<h2>কনটেইনার প্রশ্ন</h2><p>একই কার্ড পাশে 240px আর প্রধান কলামে 700px জায়গা পেলে পর্দার প্রস্থ দিয়ে সিদ্ধান্ত নেওয়া ভুল উত্তর দেয়। @container দিয়ে কম্পোনেন্ট নিজের জায়গার প্রস্থ দেখে রূপ বদলায় — কনটেইনার-ফার্স্ট ডিজাইন।</p>
+<pre><code>/* ভিত্তি: এক কলাম */
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+
+@media (min-width: 640px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* কম্পোনেন্ট নিজের প্রস্থ দেখে */
+.card-wrap { container-type: inline-size; }
+@container (min-width: 420px) {
+  .card { grid-template-columns: 96px 1fr; }
+}</code></pre>
+<p><span class="tag">css</span><span class="tag">responsive</span><span class="tag">layout</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/spacing-scale/">← স্পেসিং স্কেল: ৪-এর ছন্দ</a><a class="next" href="/webdev-site/javascript/dom-basics/">DOM: বাছাই ও পরিবর্তন →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

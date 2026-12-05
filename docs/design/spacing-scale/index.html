@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>স্পেসিং স্কেল: ৪-এর ছন্দ — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="একটি ছোট ধাপ-তালিকা থাকলে ফাঁক আন্দাজে দিতে হয় না — সব পেজে ছন্দ বজায় থাকে।">
+  <meta property="og:title" content="স্পেসিং স্কেল: ৪-এর ছন্দ">
+  <meta property="og:description" content="একটি ছোট ধাপ-তালিকা থাকলে ফাঁক আন্দাজে দিতে হয় না — সব পেজে ছন্দ বজায় থাকে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/design/spacing-scale/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/design/">ডিজাইন সিস্টেম</a></nav>
+<article><h1>স্পেসিং স্কেল: ৪-এর ছন্দ</h1>
+<p class="lead">একটি ছোট ধাপ-তালিকা থাকলে ফাঁক আন্দাজে দিতে হয় না — সব পেজে ছন্দ বজায় থাকে।</p>
+<div class="prose">
+<h2>ধাপ বাছা</h2><p>ভিত্তি ৪px: 4, 8, 12, 16, 24, 32, 48, 64। 8px-ভিত্তিক সাইটেও 4px অর্ধ-ধাপ হিসেবে রাখা ভালো — ছোট ফাঁকের দরকার পড়বেই। মাঝের অদ্ভুত মান (13px, 27px) কেবল বিশেষ কারণ থাকলে।</p>
+<h2>কোথায় কত</h2><p>আইকন আর লেখার মাঝে 4–8, কম্পোনেন্টের ভেতরের প্যাডিং 12–16, কার্ডের ভেতরে 16–24, দুই সেকশনের মাঝে 48–64। বাইরের ফাঁক সবসময় ভেতরের চেয়ে বড় — নইলে দল আলাদা দেখায় না।</p>
+<h2>টোকেনে রাখা</h2><p>মানগুলো CSS ভেরিয়েবলে লিখলে পরে &quot;সব জায়গায় ২px কম&quot; এমন কাজ এক লাইনে হয়; হাতে পিক্সেল খুঁজতে হয় না।</p>
+<pre><code>:root {
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+  --space-4: 16px;  --space-5: 24px;  --space-6: 32px;
+  --space-7: 48px;  --space-8: 64px;
+}
+.card    { padding: var(--space-4); }
+.card h3 { margin-block-end: var(--space-2); }
+.section { margin-block: var(--space-7); }
+.grid    { display: grid; gap: var(--space-4); }</code></pre>
+<p><span class="tag">design</span><span class="tag">spacing</span><span class="tag">tokens</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/design/dark-mode/">← ডার্ক মোড: টোকেন দিয়েই</a><a class="next" href="/webdev-site/design/responsive-layout/">রেসপন্সিভ: ব্রেকপয়েন্ট কতটা লাগে →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

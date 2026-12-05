@@ -6,7 +6,7 @@
     "lang": "bn",
     "url": "https://openclawrnc-code.github.io/webdev-site",
     "author": "bite001",
-    "built": "2026-12-01"
+    "built": "2026-12-05"
   },
   "sections": [
     {
@@ -193,6 +193,58 @@
       "code": "<picture>\n  <source srcset=\"hero.avif\" type=\"image/avif\">\n  <img src=\"hero.webp\" width=\"1200\" height=\"630\"\n       alt=\"বর্ণনামূলক লেখা\" loading=\"lazy\" decoding=\"async\">\n</picture>"
     },
     {
+      "slug": "tables",
+      "section": "foundations",
+      "title": "টেবিল: ডেটার জন্য, লেআউটের জন্য নয়",
+      "summary": "সারি-কলামে মেলানো তুলনা দেখানোর একমাত্র সঠিক জায়গা টেবিল — caption, th আর scope দিয়ে।",
+      "tags": [
+        "html",
+        "table",
+        "semantics"
+      ],
+      "sections": [
+        {
+          "h": "কখন টেবিল",
+          "p": "দাম, তারিখ, স্কোর — যে ডেটা সারি-কলামে মেলানো হয়, তা টেবিলে। পেজের খোপ সাজাতে টেবিল কখনোই নয়; সেখানে গ্রিড বা ফ্লেক্স।"
+        },
+        {
+          "h": "শিরোনাম কোষ",
+          "p": "প্রথম সারিতে th এবং প্রতিটিতে scope=\"col\" (বাঁ কলামের কোষে scope=\"row\")। টেবিলের শুরুতে caption দিলে স্ক্রিন-রিডার দ্বন্দ্বহীনভাবে সারি-কলাম জোড়ে।"
+        },
+        {
+          "h": "ছোট পর্দায়",
+          "p": "টেবিল ভাঙতে নেই। একটি মোড়কে (wrapper) overflow-x: auto দিন, আর tabindex=\"0\" দিলে কিবোর্ড দিয়েও ভেতরে স্ক্রল করা যায় — নইলে ডেটা কিবোর্ড-ব্যবহারকারীর নাগালের বাইরে পড়ে থাকে।"
+        }
+      ],
+      "code": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"প্যাকেজের তুলনা\">\n  <table>\n    <caption>প্যাকেজের তুলনা</caption>\n    <thead>\n      <tr><th scope=\"col\">প্যাকেজ</th><th scope=\"col\">দাম</th></tr>\n    </thead>\n    <tbody>\n      <tr><th scope=\"row\">বেসিক</th><td>০ টাকা</td></tr>\n      <tr><th scope=\"row\">প্রো</th><td>৪৯৯ টাকা</td></tr>\n    </tbody>\n  </table>\n</div>\n\n/* theme.css */\n.table-wrap { overflow-x: auto; }\n.table-wrap:focus-visible { outline: 2px solid var(--accent); }"
+    },
+    {
+      "slug": "media-embeds",
+      "section": "foundations",
+      "title": "ভিডিও ও অডিও: নেটিভ ট্যাগই যথেষ্ট",
+      "summary": "নিজের হোস্টে রাখা ভিডিও/অডিও নেটিভ video ও audio ট্যাগেই চলে — প্লেয়ার লাইব্রেরি লাগে না।",
+      "tags": [
+        "html",
+        "media",
+        "performance"
+      ],
+      "sections": [
+        {
+          "h": "মূল দুটি ট্যাগ",
+          "p": "controls দিলে ব্রাউজারের নিজের প্লেয়ার। ভিডিওতে poster (ছবি না এলে যা দেখাবে) আর playsinline (iOS-এ লাফিয়ে ফুলস্ক্রিন হওয়া আটকায়) — দুটোই দরকার হয়।"
+        },
+        {
+          "h": "ক্যাপশন নিয়ম নয়, দায়",
+          "p": "track kind=\"captions\" + WebVTT ফাইল — শব্দ বন্ধ করা, সশব্দ ছাড়া কেউ দেখা, স্ক্রিন-রিডার — সবখানেই লাগে। srclang আর label দিন, default চিহ্নিত করুন।"
+        },
+        {
+          "h": "ভার কমানো",
+          "p": "preload=\"metadata\" (পুরো ফাইল আগেই নামাবে না), একটির বেশি source দিয়ে ফরম্যাট-ফলব্যাক, আর muted ছাড়া autoplay কখনো নয় — নইলে ব্রাউজারই আটকে দেবে বা ব্যবহারকারী রেগে বেরিয়ে যাবে।"
+        }
+      ],
+      "code": "<video controls width=\"640\" height=\"360\" poster=\"cover.jpg\"\n       playsinline preload=\"metadata\">\n  <source src=\"demo.webm\" type=\"video/webm\">\n  <source src=\"demo.mp4\"  type=\"video/mp4\">\n  <track kind=\"captions\" src=\"demo.bn.vtt\" srclang=\"bn\" label=\"বাংলা\" default>\n  আপনার ব্রাউজার ভিডিও চালাতে পারে না — ফাইলটি ডাউনলোড করে দেখুন।\n</video>\n\n<audio controls preload=\"metadata\" src=\"podcast.mp3\"></audio>"
+    },
+    {
       "slug": "design-tokens",
       "section": "design",
       "title": "ডিজাইন টোকেন: একবার বদলালে সব পেজ",
@@ -349,6 +401,58 @@
       "code": "const setTheme = t => document.documentElement.dataset.theme = t;\nconst saved = localStorage.getItem('theme');\nsetTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));"
     },
     {
+      "slug": "spacing-scale",
+      "section": "design",
+      "title": "স্পেসিং স্কেল: ৪-এর ছন্দ",
+      "summary": "একটি ছোট ধাপ-তালিকা থাকলে ফাঁক আন্দাজে দিতে হয় না — সব পেজে ছন্দ বজায় থাকে।",
+      "tags": [
+        "design",
+        "spacing",
+        "tokens"
+      ],
+      "sections": [
+        {
+          "h": "ধাপ বাছা",
+          "p": "ভিত্তি ৪px: 4, 8, 12, 16, 24, 32, 48, 64। 8px-ভিত্তিক সাইটেও 4px অর্ধ-ধাপ হিসেবে রাখা ভালো — ছোট ফাঁকের দরকার পড়বেই। মাঝের অদ্ভুত মান (13px, 27px) কেবল বিশেষ কারণ থাকলে।"
+        },
+        {
+          "h": "কোথায় কত",
+          "p": "আইকন আর লেখার মাঝে 4–8, কম্পোনেন্টের ভেতরের প্যাডিং 12–16, কার্ডের ভেতরে 16–24, দুই সেকশনের মাঝে 48–64। বাইরের ফাঁক সবসময় ভেতরের চেয়ে বড় — নইলে দল আলাদা দেখায় না।"
+        },
+        {
+          "h": "টোকেনে রাখা",
+          "p": "মানগুলো CSS ভেরিয়েবলে লিখলে পরে \"সব জায়গায় ২px কম\" এমন কাজ এক লাইনে হয়; হাতে পিক্সেল খুঁজতে হয় না।"
+        }
+      ],
+      "code": ":root {\n  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;\n  --space-4: 16px;  --space-5: 24px;  --space-6: 32px;\n  --space-7: 48px;  --space-8: 64px;\n}\n.card    { padding: var(--space-4); }\n.card h3 { margin-block-end: var(--space-2); }\n.section { margin-block: var(--space-7); }\n.grid    { display: grid; gap: var(--space-4); }"
+    },
+    {
+      "slug": "responsive-layout",
+      "section": "design",
+      "title": "রেসপন্সিভ: ব্রেকপয়েন্ট কতটা লাগে",
+      "summary": "মোবাইল-ফার্স্ট লেখা আর দুই-তিনটি ব্রেকপয়েন্টেই বেশিরভাগ সাইট ঠিকঠাক চলে।",
+      "tags": [
+        "css",
+        "responsive",
+        "layout"
+      ],
+      "sections": [
+        {
+          "h": "চারটার বেশি নয়",
+          "p": "ডিফল্ট (ছোট পর্দা), 640px, 900px, 1200px — এই চারটাই যথেষ্ট। ডিভাইসের নাম ধরে ভাগ করবেন না (\"iPhone\" ব্রেকপয়েন্ট নয়): পর্দার প্রস্থ একমাত্র মাপকাঠি।"
+        },
+        {
+          "h": "min-width দিয়ে",
+          "p": "ছোট পর্দার স্টাইলই ডিফল্ট, বড় পর্দায় যোগ করুন — @media (min-width: 640px)। উল্টো পথে (max-width) গেলে বড় পর্দার জন্য base লিখে ছোটর জন্য টানা override করতে হয়, কোড বাড়ে আর ভুলও বাড়ে।"
+        },
+        {
+          "h": "কনটেইনার প্রশ্ন",
+          "p": "একই কার্ড পাশে 240px আর প্রধান কলামে 700px জায়গা পেলে পর্দার প্রস্থ দিয়ে সিদ্ধান্ত নেওয়া ভুল উত্তর দেয়। @container দিয়ে কম্পোনেন্ট নিজের জায়গার প্রস্থ দেখে রূপ বদলায় — কনটেইনার-ফার্স্ট ডিজাইন।"
+        }
+      ],
+      "code": "/* ভিত্তি: এক কলাম */\n.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }\n\n@media (min-width: 640px)  { .grid { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }\n\n/* কম্পোনেন্ট নিজের প্রস্থ দেখে */\n.card-wrap { container-type: inline-size; }\n@container (min-width: 420px) {\n  .card { grid-template-columns: 96px 1fr; }\n}"
+    },
+    {
       "slug": "dom-basics",
       "section": "javascript",
       "title": "DOM: বাছাই ও পরিবর্তন",
@@ -501,6 +605,58 @@
         }
       ],
       "code": "window.addEventListener('unhandledrejection', e => {\n  console.error('অপ্রত্যাশিত:', e.reason?.message);\n  showToast('কিছু একটা ভুল হয়েছে — আবার চেষ্টা করুন');\n});"
+    },
+    {
+      "slug": "array-methods",
+      "section": "javascript",
+      "title": "অ্যারে মেথড: map, filter, reduce",
+      "summary": "লুপ লিখতে যাওয়ার আগে দেখুন — তিনটি মেথডেই বেশিরভাগ কাজ হয়, আর কোড ছোট থাকে।",
+      "tags": [
+        "javascript",
+        "array",
+        "functional"
+      ],
+      "sections": [
+        {
+          "h": "map ও filter",
+          "p": "map প্রতিটি মান বদলে সমান দৈর্ঘ্যের নতুন অ্যারে দেয়; filter কিছু বাদ দিয়ে ছোট অ্যারে। দুটোই নতুন অ্যারে ফেরায় — আসল অ্যারে অপরিবর্তিত থাকে, তাই ভুল করে ডেটা নষ্ট হয় না।"
+        },
+        {
+          "h": "reduce",
+          "p": "জোড়, দল, সূচি — সবই reduce। প্রাথমিক মান সবসময় দিন (reduce((s, x) => s + x, 0)) — না দিলে খালি অ্যারেতে TypeError খাবেন।"
+        },
+        {
+          "h": "শৃঙ্খল আর সীমা",
+          "p": "filter → map → sort এভাবে পড়ার-উপযোগী শৃঙ্খল লেখা যায়। তবে প্রতিটি ধাপ নতুন অ্যারে বানায় — লাখ লাখ উপাদানে হলে এক পাসেই সব কাজ সেরে ফেলুন।"
+        }
+      ],
+      "code": "const items = [\n  { title: 'ক', price: 120, stock: 3 },\n  { title: 'খ', price: 80,  stock: 0 },\n  { title: 'গ', price: 200, stock: 5 },\n];\n\nconst inStock = items.filter(i => i.stock > 0);\nconst total   = inStock.reduce((sum, i) => sum + i.price, 0);\nconst labels  = items.map(i => `${i.title}: ${i.price} টাকা`);\n\nconsole.log(total);   // 320\nconsole.log(labels);  // ['ক: 120 টাকা', 'খ: 80 টাকা', 'গ: 200 টাকা']"
+    },
+    {
+      "slug": "async-await",
+      "section": "javascript",
+      "title": "async/await: fetch-এর সঙ্গী",
+      "summary": "প্রতিটি অনুরোধ try/catch-এ বাঁধলে নেটওয়ার্কের ব্যর্থতাও ব্যবহারকারীর কাছে বোঝা যায়।",
+      "tags": [
+        "javascript",
+        "async",
+        "fetch"
+      ],
+      "sections": [
+        {
+          "h": "তিনটি ধাপ",
+          "p": "async ফাংশন → await fetch(url) → if (!res.ok) throw। মনে রাখুন: 404 বা 500-এ fetch ব্যর্থ হয় না, তাই ok নিজে দেখতেই হবে — নইলে ত্রুটি-পেজের HTML আপনার JSON-এর জায়গায় চলে আসে।"
+        },
+        {
+          "h": "একসাথে অনেক অনুরোধ",
+          "p": "পরস্পর-নিরপেক্ষ অনুরোধ Promise.all-এ একসাথে পাঠান (দুই ধাপের অপেক্ষা জোড়া লাগে না)। একটি ফেল করলে সব ফেল করবে — একটা ফেল হলেও বাকিগুলোর ফল চাইলে Promise.allSettled।"
+        },
+        {
+          "h": "সময়সীমা ও দেখানো",
+          "p": "AbortController দিয়ে সময়সীমা দিন, নইলে নেটওয়ার্ক ঝুলে থাকলে পেজ চিরকাল অপেক্ষা করবে। ব্যর্থ হলে alert নয় — পেজেই লেখা রাখুন (\"সার্ভারে পৌঁছানো যায়নি, আবার চেষ্টা করুন\") আর লোডিং অবস্থায় বাটন disabled রাখুন।"
+        }
+      ],
+      "code": "async function load(url) {\n  const ctrl = new AbortController();\n  const timer = setTimeout(() => ctrl.abort(), 8000);\n  try {\n    const res = await fetch(url, { signal: ctrl.signal });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\n\n// সমান্তরালে দুই অনুরোধ\ntry {\n  const [a, b] = await Promise.all([load('/api/a.json'), load('/api/b.json')]);\n  render(a, b);\n} catch (err) {\n  status.textContent = `আনা যায়নি (${err.message})`;\n}"
     },
     {
       "slug": "focus-visible",
@@ -656,6 +812,58 @@
         }
       ],
       "code": "# অ্যান্ড্রয়েডে TalkBack:\nSettings → Accessibility → TalkBack → On\n# ফায়ারফক্সে ফোকাস দেখতে:\nView → Zoom → 200%"
+    },
+    {
+      "slug": "live-regions",
+      "section": "a11y",
+      "title": "aria-live: বদল ঘোষণা করা",
+      "summary": "স্ক্রিন-রিডার নিজে দেখে না যে পেজে নতুন লেখা এল — ঘোষণাটা আপনাকে করতে হবে।",
+      "tags": [
+        "a11y",
+        "aria",
+        "screen-reader"
+      ],
+      "sections": [
+        {
+          "h": "কোথায় দরকার",
+          "p": "সার্চের ফলসংখ্যা, \"সংরক্ষিত হয়েছে\" বার্তা, ফর্মের ত্রুটি, কার্টের মোট — যেখানেই জাভাস্ক্রিপ্ট নতুন লেখা বসায়, সেখানেই ঘোষণা দরকার।"
+        },
+        {
+          "h": "polite না assertive",
+          "p": "সাধারণ হালনাগাদে polite (role=\"status\") — বক্তা বর্তমান বাক্য শেষ করে পড়বে। একেবারে থামিয়ে দেওয়ার মতো কিছু (যেমন সেশন শেষ, ত্রুটি) হলে assertive (role=\"alert\")।"
+        },
+        {
+          "h": "যে ভুল হয়",
+          "p": "লাইভ অঞ্চলটি পেজ শুরুতেই DOM-এ থাকতে হবে (খালি হলেও), পরে যোগ করলে প্রথম লেখাটাই ঘোষিত হয় না। আর assertive বেশি ব্যবহার করবেন না — স্ক্রিন-রিডার অন্যের কথা কেটে পড়ে যায়।"
+        }
+      ],
+      "code": "<p id=\"status\" role=\"status\" aria-live=\"polite\"></p>   <!-- polite-এর সংক্ষেপ -->\n<p id=\"alert\"  role=\"alert\" aria-live=\"assertive\"></p>\n\n<script>\n  const status = document.getElementById('status');\n  status.textContent = '১২টি ফল পাওয়া গেছে';   // শোনানো হবে, পর্দায় দেখা যেতেই হবে এমন নয়\n</script>\n\n/* দৃশ্যমান ফিডব্যাক আলাদা রাখুন — অন্ধ ব্যবহারকারী শোনেন, বাকিরা দেখেন */\n<p class=\"muted\">১২টি ফল</p>"
+    },
+    {
+      "slug": "reduced-motion",
+      "section": "a11y",
+      "title": "prefers-reduced-motion: নড়াচড়া কমানো",
+      "summary": "সিস্টেম-সেটিং বলে দেয় কে অ্যানিমেশন চায় না — সেটা মানলে সাইট আরামদায়ক হয়।",
+      "tags": [
+        "a11y",
+        "css",
+        "motion"
+      ],
+      "sections": [
+        {
+          "h": "শনাক্ত করা",
+          "p": "@media (prefers-reduced-motion: reduce) — অপারেটিং সিস্টেমের \"Motion/Animation\" সেটিং ধরে; ব্রাউজার-স্তরের সেটিংও এর সঙ্গে মেলে। ব্যবহারকারী একটি বার্তা, একবার — আপনার আর জিজ্ঞেস করার দরকার নেই।"
+        },
+        {
+          "h": "কী শান্ত করবেন",
+          "p": "প্যারালাক্স, বড় ট্রান্সফর্ম, ঝিলিক, স্বয়ং-ঘোরানো ক্যারোসেল; দিকভিত্তিক স্লাইড বদলে ছোট fade-এ নামিয়ে দিন, সময়ও কমান (১০০ms) বা শূন্য করুন।"
+        },
+        {
+          "h": "যা করা যাবে না",
+          "p": "\"অ্যানিমেশন নয়\" বলে অর্থবহ সংকেত সরানো চলবে না — লোডিং বোঝানোর জন্য স্থির শব্দ ব্যবহার করুন (বাটনে disabled + লেখা \"পাঠানো হচ্ছে…\") বা ছোট প্রগ্রেস-বার রাখুন। নড়াচড়া কমানো মানে কিছু বাদ দেওয়া নয়, উপায় বদলানো।"
+        }
+      ],
+      "code": "@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: .001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .001ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n\n/* বদলে যেটা চাই: অবস্থা বোঝানোর স্থির সংকেত */\nform button[disabled]::after { content: ' — পাঠানো হচ্ছে…'; }"
     },
     {
       "slug": "git-basics",
@@ -815,6 +1023,58 @@
         }
       ],
       "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/forms/</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>"
+    },
+    {
+      "slug": "git-branch-pr",
+      "section": "ship",
+      "title": "শাখা ও পুল রিকোয়েস্ট: নিরাপদ পরিবর্তন",
+      "summary": "main-এ সরাসরি না লিখে শাখায় কাজ — ভাঙলে ফেরানো সহজ, ইতিহাসও পড়ার-উপযোগী থাকে।",
+      "tags": [
+        "git",
+        "workflow",
+        "review"
+      ],
+      "sections": [
+        {
+          "h": "দৈনিক ধারা",
+          "p": "main থেকে নতুন শাখা (git switch -c fix/menu) → কাজ → commit → push -u origin HEAD → PR। শাখার নামে কাজের ধরন (fix/, feat/, docs/) থাকলে পরে লগ পড়তে আরাম হয়।"
+        },
+        {
+          "h": "ছোট রাখা",
+          "p": "এক PR = এক কাজ। ৩০০–৪০০ লাইনের বেশি হলে ভাগ করুন — ছোট PR দ্রুত রিভিউ হয়, দ্বন্দ্ব (conflict) কম হয়, আর ফিরিয়ে আনা সহজ।"
+        },
+        {
+          "h": "মার্জ ও সাফাই",
+          "p": "স্কোয়াশ মার্জে main-এ প্রতিটি কাজ এক কমিট — ইতিহাস পরিষ্কার, মাঝের \"wip\" কমিটগুলো থাকে না। মার্জের পর শাখা মোছা (gh pr merge --delete-branch), তারপর git switch main && git pull --ff-only।"
+        }
+      ],
+      "code": "git switch main && git pull --ff-only\ngit switch -c fix/menu\n# ...সম্পাদনা, তারপর\ngit commit -am \"fix(nav): escape closes the menu\"\ngit push -u origin HEAD\n\n# gh CLI থাকলে এক ধাপে\ngh pr create --fill && gh pr merge --squash --delete-branch\ngit switch main && git pull --ff-only && git branch -D fix/menu"
+    },
+    {
+      "slug": "custom-domain",
+      "section": "ship",
+      "title": "কাস্টম ডোমেইন ও HTTPS",
+      "summary": "নিজের নামের ঠিকানা বসাতে আলাদা সার্ভার লাগে না — DNS দুই লাইন, তারপর সনদ নিজেই হয়।",
+      "tags": [
+        "hosting",
+        "dns",
+        "https"
+      ],
+      "sections": [
+        {
+          "h": "DNS-এ দুই পথ",
+          "p": "মূল ডোমেইন (example.com) হলে A রেকর্ড — GitHub Pages-এর চারটি ঠিকানা: 185.199.108.153, .109.153, .110.153, .111.153। সাবডোমেইন (www.example.com) হলে একটি CNAME রেকর্ড আপনার username.github.io দিকে। একই সঙ্গে A আর CNAME দিয়ে একই নামের দিকে ইশারা করবেন না — শুধু যেটা বেছে নিয়েছেন সেটাই।"
+        },
+        {
+          "h": "repo-তে CNAME ফাইল",
+          "p": "Settings → Pages → Custom domain-এ নামটি লিখলে repo-তে CNAME নামের এক লাইনের ফাইল তৈরি হয়; সেটি নিজে মুছবেন না। এই ধাপটি DNS-এর আগে সেরে নেওয়া ভালো — এবং মালিকানা আগে প্রমাণ করে নিন (Settings → Pages → Verify your domain), নইলে কেউ আপনার সাবডোমেইনে নিজের সাইট বসিয়ে দিতে পারে। DNS ছড়াতে কয়েক মিনিট থেকে ২৪ ঘণ্টা পর্যন্ত লাগতে পারে; এর মধ্যে \"DNS check unsuccessful\" দেখানো স্বাভাবিক।"
+        },
+        {
+          "h": "HTTPS বাধ্যতামূলক করুন",
+          "p": "Pages নিজেই Let's Encrypt-এর সনদ বানিয়ে দেয় (খরচ নেই) — সনদ প্রস্তুত হতে সাধারণত ১৫ মিনিট, কখনো কয়েক ঘণ্টা; তারপর Enforce HTTPS চালু করুন, নইলে দর্শক http://-এ থাকলে পথটি জানালা খোলা রাখে এবং ব্রাউজারে \"Not secure\" দেখায়।"
+        }
+      ],
+      "code": "# DNS (ডোমেইন রেজিস্ট্রারের প্যানেলে)\n# মূল ডোমেইনের জন্য:\nexample.com.   A      185.199.108.153\nexample.com.   A      185.199.109.153\nexample.com.   A      185.199.110.153\nexample.com.   A      185.199.111.153\n# সাবডোমেইনের জন্য:\nwww.example.com. CNAME  YOURNAME.github.io.\n\n# যাচাই\nsh -c 'dig +short example.com'\ncurl -sI https://example.com | head -1"
     }
   ]
 }

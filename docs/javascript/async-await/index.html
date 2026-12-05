@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>async/await: fetch-এর সঙ্গী — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="প্রতিটি অনুরোধ try/catch-এ বাঁধলে নেটওয়ার্কের ব্যর্থতাও ব্যবহারকারীর কাছে বোঝা যায়।">
+  <meta property="og:title" content="async/await: fetch-এর সঙ্গী">
+  <meta property="og:description" content="প্রতিটি অনুরোধ try/catch-এ বাঁধলে নেটওয়ার্কের ব্যর্থতাও ব্যবহারকারীর কাছে বোঝা যায়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/async-await/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>async/await: fetch-এর সঙ্গী</h1>
+<p class="lead">প্রতিটি অনুরোধ try/catch-এ বাঁধলে নেটওয়ার্কের ব্যর্থতাও ব্যবহারকারীর কাছে বোঝা যায়।</p>
+<div class="prose">
+<h2>তিনটি ধাপ</h2><p>async ফাংশন → await fetch(url) → if (!res.ok) throw। মনে রাখুন: 404 বা 500-এ fetch ব্যর্থ হয় না, তাই ok নিজে দেখতেই হবে — নইলে ত্রুটি-পেজের HTML আপনার JSON-এর জায়গায় চলে আসে।</p>
+<h2>একসাথে অনেক অনুরোধ</h2><p>পরস্পর-নিরপেক্ষ অনুরোধ Promise.all-এ একসাথে পাঠান (দুই ধাপের অপেক্ষা জোড়া লাগে না)। একটি ফেল করলে সব ফেল করবে — একটা ফেল হলেও বাকিগুলোর ফল চাইলে Promise.allSettled।</p>
+<h2>সময়সীমা ও দেখানো</h2><p>AbortController দিয়ে সময়সীমা দিন, নইলে নেটওয়ার্ক ঝুলে থাকলে পেজ চিরকাল অপেক্ষা করবে। ব্যর্থ হলে alert নয় — পেজেই লেখা রাখুন (&quot;সার্ভারে পৌঁছানো যায়নি, আবার চেষ্টা করুন&quot;) আর লোডিং অবস্থায় বাটন disabled রাখুন।</p>
+<pre><code>async function load(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() =&gt; ctrl.abort(), 8000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// সমান্তরালে দুই অনুরোধ
+try {
+  const [a, b] = await Promise.all([load(&#x27;/api/a.json&#x27;), load(&#x27;/api/b.json&#x27;)]);
+  render(a, b);
+} catch (err) {
+  status.textContent = `আনা যায়নি (${err.message})`;
+}</code></pre>
+<p><span class="tag">javascript</span><span class="tag">async</span><span class="tag">fetch</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/array-methods/">← অ্যারে মেথড: map, filter, reduce</a><a class="next" href="/webdev-site/a11y/focus-visible/">ফোকাস দেখা যাওয়া চাই →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

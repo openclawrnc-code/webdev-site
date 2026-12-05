@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prefers-reduced-motion: নড়াচড়া কমানো — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="সিস্টেম-সেটিং বলে দেয় কে অ্যানিমেশন চায় না — সেটা মানলে সাইট আরামদায়ক হয়।">
+  <meta property="og:title" content="prefers-reduced-motion: নড়াচড়া কমানো">
+  <meta property="og:description" content="সিস্টেম-সেটিং বলে দেয় কে অ্যানিমেশন চায় না — সেটা মানলে সাইট আরামদায়ক হয়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/reduced-motion/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>prefers-reduced-motion: নড়াচড়া কমানো</h1>
+<p class="lead">সিস্টেম-সেটিং বলে দেয় কে অ্যানিমেশন চায় না — সেটা মানলে সাইট আরামদায়ক হয়।</p>
+<div class="prose">
+<h2>শনাক্ত করা</h2><p>@media (prefers-reduced-motion: reduce) — অপারেটিং সিস্টেমের &quot;Motion/Animation&quot; সেটিং ধরে; ব্রাউজার-স্তরের সেটিংও এর সঙ্গে মেলে। ব্যবহারকারী একটি বার্তা, একবার — আপনার আর জিজ্ঞেস করার দরকার নেই।</p>
+<h2>কী শান্ত করবেন</h2><p>প্যারালাক্স, বড় ট্রান্সফর্ম, ঝিলিক, স্বয়ং-ঘোরানো ক্যারোসেল; দিকভিত্তিক স্লাইড বদলে ছোট fade-এ নামিয়ে দিন, সময়ও কমান (১০০ms) বা শূন্য করুন।</p>
+<h2>যা করা যাবে না</h2><p>&quot;অ্যানিমেশন নয়&quot; বলে অর্থবহ সংকেত সরানো চলবে না — লোডিং বোঝানোর জন্য স্থির শব্দ ব্যবহার করুন (বাটনে disabled + লেখা &quot;পাঠানো হচ্ছে…&quot;) বা ছোট প্রগ্রেস-বার রাখুন। নড়াচড়া কমানো মানে কিছু বাদ দেওয়া নয়, উপায় বদলানো।</p>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* বদলে যেটা চাই: অবস্থা বোঝানোর স্থির সংকেত */
+form button[disabled]::after { content: &#x27; — পাঠানো হচ্ছে…&#x27;; }</code></pre>
+<p><span class="tag">a11y</span><span class="tag">css</span><span class="tag">motion</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/live-regions/">← aria-live: বদল ঘোষণা করা</a><a class="next" href="/webdev-site/ship/git-basics/">Git: দৈনিক পাঁচ কমান্ড →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

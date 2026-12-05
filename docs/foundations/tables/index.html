@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>টেবিল: ডেটার জন্য, লেআউটের জন্য নয় — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="সারি-কলামে মেলানো তুলনা দেখানোর একমাত্র সঠিক জায়গা টেবিল — caption, th আর scope দিয়ে।">
+  <meta property="og:title" content="টেবিল: ডেটার জন্য, লেআউটের জন্য নয়">
+  <meta property="og:description" content="সারি-কলামে মেলানো তুলনা দেখানোর একমাত্র সঠিক জায়গা টেবিল — caption, th আর scope দিয়ে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/foundations/tables/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/foundations/">ভিত্তি</a></nav>
+<article><h1>টেবিল: ডেটার জন্য, লেআউটের জন্য নয়</h1>
+<p class="lead">সারি-কলামে মেলানো তুলনা দেখানোর একমাত্র সঠিক জায়গা টেবিল — caption, th আর scope দিয়ে।</p>
+<div class="prose">
+<h2>কখন টেবিল</h2><p>দাম, তারিখ, স্কোর — যে ডেটা সারি-কলামে মেলানো হয়, তা টেবিলে। পেজের খোপ সাজাতে টেবিল কখনোই নয়; সেখানে গ্রিড বা ফ্লেক্স।</p>
+<h2>শিরোনাম কোষ</h2><p>প্রথম সারিতে th এবং প্রতিটিতে scope=&quot;col&quot; (বাঁ কলামের কোষে scope=&quot;row&quot;)। টেবিলের শুরুতে caption দিলে স্ক্রিন-রিডার দ্বন্দ্বহীনভাবে সারি-কলাম জোড়ে।</p>
+<h2>ছোট পর্দায়</h2><p>টেবিল ভাঙতে নেই। একটি মোড়কে (wrapper) overflow-x: auto দিন, আর tabindex=&quot;0&quot; দিলে কিবোর্ড দিয়েও ভেতরে স্ক্রল করা যায় — নইলে ডেটা কিবোর্ড-ব্যবহারকারীর নাগালের বাইরে পড়ে থাকে।</p>
+<pre><code>&lt;div class=&quot;table-wrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;প্যাকেজের তুলনা&quot;&gt;
+  &lt;table&gt;
+    &lt;caption&gt;প্যাকেজের তুলনা&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;প্যাকেজ&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;দাম&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;বেসিক&lt;/th&gt;&lt;td&gt;০ টাকা&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;প্রো&lt;/th&gt;&lt;td&gt;৪৯৯ টাকা&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+/* theme.css */
+.table-wrap { overflow-x: auto; }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); }</code></pre>
+<p><span class="tag">html</span><span class="tag">table</span><span class="tag">semantics</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/foundations/images-formats/">← ছবি: ফরম্যাট, আকার, লেজি লোড</a><a class="next" href="/webdev-site/foundations/media-embeds/">ভিডিও ও অডিও: নেটিভ ট্যাগই যথেষ্ট →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

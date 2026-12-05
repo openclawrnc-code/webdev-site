@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অ্যারে মেথড: map, filter, reduce — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="লুপ লিখতে যাওয়ার আগে দেখুন — তিনটি মেথডেই বেশিরভাগ কাজ হয়, আর কোড ছোট থাকে।">
+  <meta property="og:title" content="অ্যারে মেথড: map, filter, reduce">
+  <meta property="og:description" content="লুপ লিখতে যাওয়ার আগে দেখুন — তিনটি মেথডেই বেশিরভাগ কাজ হয়, আর কোড ছোট থাকে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/javascript/array-methods/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/javascript/">জাভাস্ক্রিপ্ট</a></nav>
+<article><h1>অ্যারে মেথড: map, filter, reduce</h1>
+<p class="lead">লুপ লিখতে যাওয়ার আগে দেখুন — তিনটি মেথডেই বেশিরভাগ কাজ হয়, আর কোড ছোট থাকে।</p>
+<div class="prose">
+<h2>map ও filter</h2><p>map প্রতিটি মান বদলে সমান দৈর্ঘ্যের নতুন অ্যারে দেয়; filter কিছু বাদ দিয়ে ছোট অ্যারে। দুটোই নতুন অ্যারে ফেরায় — আসল অ্যারে অপরিবর্তিত থাকে, তাই ভুল করে ডেটা নষ্ট হয় না।</p>
+<h2>reduce</h2><p>জোড়, দল, সূচি — সবই reduce। প্রাথমিক মান সবসময় দিন (reduce((s, x) =&gt; s + x, 0)) — না দিলে খালি অ্যারেতে TypeError খাবেন।</p>
+<h2>শৃঙ্খল আর সীমা</h2><p>filter → map → sort এভাবে পড়ার-উপযোগী শৃঙ্খল লেখা যায়। তবে প্রতিটি ধাপ নতুন অ্যারে বানায় — লাখ লাখ উপাদানে হলে এক পাসেই সব কাজ সেরে ফেলুন।</p>
+<pre><code>const items = [
+  { title: &#x27;ক&#x27;, price: 120, stock: 3 },
+  { title: &#x27;খ&#x27;, price: 80,  stock: 0 },
+  { title: &#x27;গ&#x27;, price: 200, stock: 5 },
+];
+
+const inStock = items.filter(i =&gt; i.stock &gt; 0);
+const total   = inStock.reduce((sum, i) =&gt; sum + i.price, 0);
+const labels  = items.map(i =&gt; `${i.title}: ${i.price} টাকা`);
+
+console.log(total);   // 320
+console.log(labels);  // [&#x27;ক: 120 টাকা&#x27;, &#x27;খ: 80 টাকা&#x27;, &#x27;গ: 200 টাকা&#x27;]</code></pre>
+<p><span class="tag">javascript</span><span class="tag">array</span><span class="tag">functional</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/javascript/error-handling/">← ত্রুটি সামলানো: ব্যবহারকারী যেন বুঝতে পারে</a><a class="next" href="/webdev-site/javascript/async-await/">async/await: fetch-এর সঙ্গী →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

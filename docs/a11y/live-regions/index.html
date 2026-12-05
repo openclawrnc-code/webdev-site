@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aria-live: বদল ঘোষণা করা — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="স্ক্রিন-রিডার নিজে দেখে না যে পেজে নতুন লেখা এল — ঘোষণাটা আপনাকে করতে হবে।">
+  <meta property="og:title" content="aria-live: বদল ঘোষণা করা">
+  <meta property="og:description" content="স্ক্রিন-রিডার নিজে দেখে না যে পেজে নতুন লেখা এল — ঘোষণাটা আপনাকে করতে হবে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/a11y/live-regions/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/a11y/">অ্যাক্সেসিবিলিটি</a></nav>
+<article><h1>aria-live: বদল ঘোষণা করা</h1>
+<p class="lead">স্ক্রিন-রিডার নিজে দেখে না যে পেজে নতুন লেখা এল — ঘোষণাটা আপনাকে করতে হবে।</p>
+<div class="prose">
+<h2>কোথায় দরকার</h2><p>সার্চের ফলসংখ্যা, &quot;সংরক্ষিত হয়েছে&quot; বার্তা, ফর্মের ত্রুটি, কার্টের মোট — যেখানেই জাভাস্ক্রিপ্ট নতুন লেখা বসায়, সেখানেই ঘোষণা দরকার।</p>
+<h2>polite না assertive</h2><p>সাধারণ হালনাগাদে polite (role=&quot;status&quot;) — বক্তা বর্তমান বাক্য শেষ করে পড়বে। একেবারে থামিয়ে দেওয়ার মতো কিছু (যেমন সেশন শেষ, ত্রুটি) হলে assertive (role=&quot;alert&quot;)।</p>
+<h2>যে ভুল হয়</h2><p>লাইভ অঞ্চলটি পেজ শুরুতেই DOM-এ থাকতে হবে (খালি হলেও), পরে যোগ করলে প্রথম লেখাটাই ঘোষিত হয় না। আর assertive বেশি ব্যবহার করবেন না — স্ক্রিন-রিডার অন্যের কথা কেটে পড়ে যায়।</p>
+<pre><code>&lt;p id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;   &lt;!-- polite-এর সংক্ষেপ --&gt;
+&lt;p id=&quot;alert&quot;  role=&quot;alert&quot; aria-live=&quot;assertive&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const status = document.getElementById(&#x27;status&#x27;);
+  status.textContent = &#x27;১২টি ফল পাওয়া গেছে&#x27;;   // শোনানো হবে, পর্দায় দেখা যেতেই হবে এমন নয়
+&lt;/script&gt;
+
+/* দৃশ্যমান ফিডব্যাক আলাদা রাখুন — অন্ধ ব্যবহারকারী শোনেন, বাকিরা দেখেন */
+&lt;p class=&quot;muted&quot;&gt;১২টি ফল&lt;/p&gt;</code></pre>
+<p><span class="tag">a11y</span><span class="tag">aria</span><span class="tag">screen-reader</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/a11y/screen-reader-test/">← স্ক্রিন-রিডার দিয়ে নিজে পরীক্ষা</a><a class="next" href="/webdev-site/a11y/reduced-motion/">prefers-reduced-motion: নড়াচড়া কমানো →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

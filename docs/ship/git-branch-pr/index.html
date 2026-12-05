@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শাখা ও পুল রিকোয়েস্ট: নিরাপদ পরিবর্তন — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="main-এ সরাসরি না লিখে শাখায় কাজ — ভাঙলে ফেরানো সহজ, ইতিহাসও পড়ার-উপযোগী থাকে।">
+  <meta property="og:title" content="শাখা ও পুল রিকোয়েস্ট: নিরাপদ পরিবর্তন">
+  <meta property="og:description" content="main-এ সরাসরি না লিখে শাখায় কাজ — ভাঙলে ফেরানো সহজ, ইতিহাসও পড়ার-উপযোগী থাকে।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/ship/git-branch-pr/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/ship/">প্রকাশ ও হোস্টিং</a></nav>
+<article><h1>শাখা ও পুল রিকোয়েস্ট: নিরাপদ পরিবর্তন</h1>
+<p class="lead">main-এ সরাসরি না লিখে শাখায় কাজ — ভাঙলে ফেরানো সহজ, ইতিহাসও পড়ার-উপযোগী থাকে।</p>
+<div class="prose">
+<h2>দৈনিক ধারা</h2><p>main থেকে নতুন শাখা (git switch -c fix/menu) → কাজ → commit → push -u origin HEAD → PR। শাখার নামে কাজের ধরন (fix/, feat/, docs/) থাকলে পরে লগ পড়তে আরাম হয়।</p>
+<h2>ছোট রাখা</h2><p>এক PR = এক কাজ। ৩০০–৪০০ লাইনের বেশি হলে ভাগ করুন — ছোট PR দ্রুত রিভিউ হয়, দ্বন্দ্ব (conflict) কম হয়, আর ফিরিয়ে আনা সহজ।</p>
+<h2>মার্জ ও সাফাই</h2><p>স্কোয়াশ মার্জে main-এ প্রতিটি কাজ এক কমিট — ইতিহাস পরিষ্কার, মাঝের &quot;wip&quot; কমিটগুলো থাকে না। মার্জের পর শাখা মোছা (gh pr merge --delete-branch), তারপর git switch main &amp;&amp; git pull --ff-only।</p>
+<pre><code>git switch main &amp;&amp; git pull --ff-only
+git switch -c fix/menu
+# ...সম্পাদনা, তারপর
+git commit -am &quot;fix(nav): escape closes the menu&quot;
+git push -u origin HEAD
+
+# gh CLI থাকলে এক ধাপে
+gh pr create --fill &amp;&amp; gh pr merge --squash --delete-branch
+git switch main &amp;&amp; git pull --ff-only &amp;&amp; git branch -D fix/menu</code></pre>
+<p><span class="tag">git</span><span class="tag">workflow</span><span class="tag">review</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/ship/sitemap-seo/">← sitemap.xml আর robots.txt</a><a class="next" href="/webdev-site/ship/custom-domain/">কাস্টম ডোমেইন ও HTTPS →</a></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>

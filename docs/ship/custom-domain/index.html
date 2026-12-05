@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কাস্টম ডোমেইন ও HTTPS — RNC274 ওয়েব নোটবুক</title>
+  <meta name="description" content="নিজের নামের ঠিকানা বসাতে আলাদা সার্ভার লাগে না — DNS দুই লাইন, তারপর সনদ নিজেই হয়।">
+  <meta property="og:title" content="কাস্টম ডোমেইন ও HTTPS">
+  <meta property="og:description" content="নিজের নামের ঠিকানা বসাতে আলাদা সার্ভার লাগে না — DNS দুই লাইন, তারপর সনদ নিজেই হয়।">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/webdev-site/assets/theme.css">
+  <link rel="canonical" href="https://openclawrnc-code.github.io/webdev-site/ship/custom-domain/">
+</head>
+<body data-base="/webdev-site">
+  <a class="skip" href="#main">মূল অংশে যান</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/webdev-site/">RNC274<span> ওয়েব নোটবুক</span></a>
+      <nav class="nav" aria-label="প্রধান মেনু"><a href="/webdev-site/">হোম</a><a href="/webdev-site/sections/" aria-current="page">বিষয়</a><a href="/webdev-site/search/">সার্চ</a><a href="/webdev-site/about/">সম্পর্কে</a></nav>
+      <button class="theme-btn" data-theme-toggle type="button" aria-label="থিম বদলান">☾ গাঢ়</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+<nav class="crumbs" aria-label="পথ"><a href="/webdev-site/">হোম</a> › <a href="/webdev-site/ship/">প্রকাশ ও হোস্টিং</a></nav>
+<article><h1>কাস্টম ডোমেইন ও HTTPS</h1>
+<p class="lead">নিজের নামের ঠিকানা বসাতে আলাদা সার্ভার লাগে না — DNS দুই লাইন, তারপর সনদ নিজেই হয়।</p>
+<div class="prose">
+<h2>DNS-এ দুই পথ</h2><p>মূল ডোমেইন (example.com) হলে A রেকর্ড — GitHub Pages-এর চারটি ঠিকানা: 185.199.108.153, .109.153, .110.153, .111.153। সাবডোমেইন (www.example.com) হলে একটি CNAME রেকর্ড আপনার username.github.io দিকে। একই সঙ্গে A আর CNAME দিয়ে একই নামের দিকে ইশারা করবেন না — শুধু যেটা বেছে নিয়েছেন সেটাই।</p>
+<h2>repo-তে CNAME ফাইল</h2><p>Settings → Pages → Custom domain-এ নামটি লিখলে repo-তে CNAME নামের এক লাইনের ফাইল তৈরি হয়; সেটি নিজে মুছবেন না। এই ধাপটি DNS-এর আগে সেরে নেওয়া ভালো — এবং মালিকানা আগে প্রমাণ করে নিন (Settings → Pages → Verify your domain), নইলে কেউ আপনার সাবডোমেইনে নিজের সাইট বসিয়ে দিতে পারে। DNS ছড়াতে কয়েক মিনিট থেকে ২৪ ঘণ্টা পর্যন্ত লাগতে পারে; এর মধ্যে &quot;DNS check unsuccessful&quot; দেখানো স্বাভাবিক।</p>
+<h2>HTTPS বাধ্যতামূলক করুন</h2><p>Pages নিজেই Let&#x27;s Encrypt-এর সনদ বানিয়ে দেয় (খরচ নেই) — সনদ প্রস্তুত হতে সাধারণত ১৫ মিনিট, কখনো কয়েক ঘণ্টা; তারপর Enforce HTTPS চালু করুন, নইলে দর্শক http://-এ থাকলে পথটি জানালা খোলা রাখে এবং ব্রাউজারে &quot;Not secure&quot; দেখায়।</p>
+<pre><code># DNS (ডোমেইন রেজিস্ট্রারের প্যানেলে)
+# মূল ডোমেইনের জন্য:
+example.com.   A      185.199.108.153
+example.com.   A      185.199.109.153
+example.com.   A      185.199.110.153
+example.com.   A      185.199.111.153
+# সাবডোমেইনের জন্য:
+www.example.com. CNAME  YOURNAME.github.io.
+
+# যাচাই
+sh -c &#x27;dig +short example.com&#x27;
+curl -sI https://example.com | head -1</code></pre>
+<p><span class="tag">hosting</span><span class="tag">dns</span><span class="tag">https</span></p>
+</div>
+<nav class="pager" aria-label="পূর্ববর্তী/পরবর্তী"><a class="prev" href="/webdev-site/ship/git-branch-pr/">← শাখা ও পুল রিকোয়েস্ট: নিরাপদ পরিবর্তন</a><span></span></nav>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>RNC274 ওয়েব নোটবুক · 2026-12-05</span>
+      <span><a href="/webdev-site/sitemap.xml">sitemap</a> · <a href="/webdev-site/search/">সার্চ</a></span>
+    </div>
+  </footer>
+  <script type="module" src="/webdev-site/assets/app.js"></script>
+</body>
+</html>
